@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOOLIFY — Outils en ligne gratuits, sans inscription</title>
+<meta name="description" content="Des dizaines d'outils gratuits dans votre navigateur : texte, sécurité, image, calcul, internet et développement. Sans compte, données traitées localement.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tl-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--rgb:255,122,26;--bg:#09090b;--bg2:#141417;--card:#101013;--tx:#f6f4f1;--mu:#9d9ba6;--bd:#26262c;--ov:rgba(0,0,0,.72);--or:#ff7a1a;--am:#fbbf24;--ac:#ff7a1a;--ai:#1a0d00;--gl:rgba(var(--rgb),.16);color-scheme:dark}
+[data-theme=light]{--bg:#faf8f5;--bg2:#f2eee8;--card:#fff;--tx:#1b1610;--mu:#70685d;--bd:#e8e2d9;--ov:rgba(30,20,8,.5);--gl:rgba(var(--rgb),.12);color-scheme:light}
+html{scroll-behavior:smooth}
+body{font:15px/1.55 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 40% at 50% -5%,var(--gl),transparent 70%),radial-gradient(35% 30% at 90% 15%,rgba(251,191,36,.07),transparent),linear-gradient(var(--bd) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--bd) 1px,transparent 1px) 0 0/64px 64px;-webkit-mask:radial-gradient(70% 55% at 50% 0,#000,transparent);mask:radial-gradient(70% 55% at 50% 0,#000,transparent);opacity:.9}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--bd)}
+.nav{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.4px;color:var(--tx);text-decoration:none}
+.logo span{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--or),var(--am));color:var(--ai);display:grid;place-items:center;font-size:15px;box-shadow:0 0 22px rgba(var(--rgb),.45)}
+.search{flex:1;max-width:420px;margin-left:auto;position:relative}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.55;pointer-events:none}
+.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:11px Inter,sans-serif;color:var(--mu);border:1px solid var(--bd);border-radius:6px;padding:1px 7px;pointer-events:none}
+.search input{padding-left:40px;padding-right:56px;border-radius:12px}
+.nl{color:var(--mu);text-decoration:none;font-size:14px;padding:6px 8px;border-radius:8px}.nl:hover{color:var(--tx)}
+input,textarea,select{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--bd);background:var(--bg2);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--or);box-shadow:0 0 0 4px rgba(var(--rgb),.15)}
+input[type=color]{height:52px;padding:4px}
+input[type=checkbox]{width:auto;accent-color:var(--or)}
+input[type=file]{padding:9px}select{cursor:pointer}
+textarea{min-height:130px;resize:vertical}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--bd);background:var(--bg2);display:grid;place-items:center;flex:none;transition:.15s}
+.ib:hover{border-color:var(--or);transform:rotate(-8deg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px 90px}
+.hero{text-align:center;padding:72px 0 20px}
+.bdg{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--mu);border:1px solid var(--bd);background:var(--bg2);border-radius:999px;padding:6px 14px}
+.bdg i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e}
+h1{font-size:clamp(36px,6.4vw,72px);font-weight:800;letter-spacing:-2.5px;line-height:1.04;margin:22px auto 0;max-width:900px}
+h1 b{background:linear-gradient(100deg,var(--am),var(--or) 55%,#ff4d6d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mu);margin:20px auto 0;font-size:17px;max-width:620px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+h2{font-size:20px;letter-spacing:-.4px}
+section{margin-top:52px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:44px;text-align:left}
+.st{border:1px solid var(--bd);border-radius:18px;padding:16px 18px;background:linear-gradient(160deg,var(--bg2),transparent)}
+.st b{display:block;font-size:30px;letter-spacing:-1px;background:linear-gradient(100deg,var(--am),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st span{color:var(--mu);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:20px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0),rgba(var(--rgb),.16),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:rgba(var(--rgb),.55);box-shadow:0 18px 50px -18px rgba(var(--rgb),.35)}
+.card:hover::before{opacity:1}
+.ct{display:flex;align-items:center;gap:8px;margin-bottom:8px;position:relative}
+.ic{width:50px;height:50px;border-radius:15px;background:linear-gradient(145deg,rgba(var(--rgb),.2),rgba(var(--rgb),.05));border:1px solid rgba(var(--rgb),.3);display:grid;place-items:center;font-size:22px;margin-right:auto;transition:transform .25s}
+.card:hover .ic{transform:scale(1.08) rotate(-4deg)}
+.tag{font-size:11.5px;font-weight:600;color:var(--mu);background:var(--bg2);border:1px solid var(--bd);border-radius:999px;padding:3px 11px}
+.tag.nw{color:var(--ai);background:linear-gradient(100deg,var(--am),var(--or));border:0}
+.star{background:none;border:0;font-size:21px;color:var(--mu);padding:4px 6px;border-radius:8px;transition:.15s}
+.star:hover{color:var(--am);transform:scale(1.2)}.star.on{color:var(--am);text-shadow:0 0 14px rgba(251,191,36,.6)}
+.card h3{font-size:17px;letter-spacing:-.3px;position:relative}
+.card p{font-size:14px;color:var(--mu);position:relative}
+.ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;position:relative}
+.op{color:var(--or);font-weight:600;font-size:14px}.op i{display:inline-block;font-style:normal;transition:transform .2s}.card:hover .op i{transform:translateX(5px)}
+.ft small{font-size:12px;color:var(--mu)}
+.cats{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:6px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cat{padding:8px 18px;border-radius:999px;border:1px solid var(--bd);background:var(--bg2);color:var(--mu);font-size:14px;white-space:nowrap;transition:.15s}
+.cat:hover{color:var(--tx);border-color:rgba(var(--rgb),.5)}
+.cat.on{background:linear-gradient(135deg,var(--or),#ff9d3d);color:var(--ai);border-color:transparent;font-weight:700;box-shadow:0 6px 22px -4px rgba(var(--rgb),.6)}
+.hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.hi{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--card);transition:.15s}
+.hi:hover{border-color:var(--or);transform:translateY(-2px)}.hi small{color:var(--mu);font-size:12px}
+.link{background:none;border:1px solid var(--bd);border-radius:10px;padding:5px 13px;font-size:13px;color:var(--mu)}.link:hover{color:var(--tx);border-color:var(--or)}
+.empty{color:var(--mu);font-size:14px;padding:22px;border:1px dashed var(--bd);border-radius:16px;grid-column:1/-1}
+.modal{position:fixed;inset:0;z-index:100;display:none;background:var(--ov);backdrop-filter:blur(10px);padding:20px;overflow-y:auto}
+.modal.open{display:block}.modal.open .box{animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.box{max-width:740px;margin:5vh auto;background:var(--card);border:1px solid var(--bd);border-radius:26px;overflow:hidden;box-shadow:0 40px 100px -20px rgba(var(--rgb),.25)}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--bd);background:linear-gradient(180deg,rgba(var(--rgb),.08),transparent)}
+.mb{padding:22px}.fd{margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:6px}label.ck{display:flex;gap:8px;align-items:center;color:var(--tx)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{padding:10px 18px;border-radius:12px;border:0;background:linear-gradient(135deg,var(--or),#ff9d3d);color:var(--ai);font-weight:700;font-size:14px;transition:.15s;box-shadow:0 8px 24px -8px rgba(var(--rgb),.7)}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn.g{background:var(--bg2);color:var(--tx);border:1px solid var(--bd);font-weight:500;box-shadow:none}.btn.g:hover{border-color:var(--or)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.out{margin-top:16px;padding:16px;border-radius:14px;background:var(--bg2);border:1px solid var(--bd);white-space:pre-wrap;word-break:break-word;min-height:52px;font:13.5px/1.6 ui-monospace,"SF Mono",Menlo,monospace}
+.out.err{border-color:#ef4444;color:#f87171}.out img{max-width:100%;border-radius:12px;background:#fff;padding:10px}.out a{color:var(--or)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:linear-gradient(135deg,var(--or),var(--am));color:var(--ai);padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:200}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--bd);padding:28px 20px;text-align:center;color:var(--mu);font-size:13px}
+.sp{text-align:center;padding:10px 0 18px}
+.go{width:170px;height:170px;border-radius:50%;border:3px solid var(--or);background:radial-gradient(circle,rgba(var(--rgb),.18),transparent 70%);color:var(--tx);font-size:38px;font-weight:700;box-shadow:0 0 50px rgba(var(--rgb),.3);transition:.2s}
+.go:hover:not(:disabled){transform:scale(1.05);box-shadow:0 0 70px rgba(var(--rgb),.5)}
+.go.run{animation:pl 1.2s ease-in-out infinite;cursor:wait}@keyframes pl{50%{box-shadow:0 0 70px rgba(251,191,36,.6);border-color:var(--am)}}
+.spi{color:var(--mu);font-size:13px;margin:16px auto 20px;max-width:480px}
+.mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;text-align:left}
+.mt div{border:1px solid var(--bd);border-radius:14px;padding:12px 14px;background:var(--bg2)}.mt b{display:block;font-size:24px;letter-spacing:-.6px}.mt span{font-size:12px;color:var(--mu)}
+@media(max-width:640px){.nl{display:none}.logo{font-size:0}.hero{padding-top:44px}.search kbd{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.claim{display:flex;align-items:center;gap:6px;max-width:470px;margin:26px auto 0;padding:6px 6px 6px 18px;border:1px solid var(--bd);border-radius:16px;background:var(--bg2);transition:.2s}
+.claim:focus-within{border-color:var(--or);box-shadow:0 0 0 4px rgba(var(--rgb),.15)}.claim span{color:var(--mu);white-space:nowrap}
+.claim input{border:0;background:none;box-shadow:none!important;padding:8px 4px}.claim .btn{white-space:nowrap}
+section.pg{margin-top:110px;scroll-margin-top:80px}.pg h2{font-size:clamp(28px,4vw,46px);letter-spacing:-1.5px;margin:8px 0 10px}
+.pg .ey{color:var(--or);font-weight:600;font-size:14px}.pg .sub{color:var(--mu);max-width:580px}.pg h3{font-size:20px;margin-bottom:6px}
+.fx{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:22px;margin-top:32px}
+.ftab{display:block;width:100%;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--bd);background:var(--bg2);margin-bottom:10px;transition:.15s}
+.ftab b{display:block}.ftab span{color:var(--mu);font-size:13px}.ftab:hover{border-color:rgba(var(--rgb),.5)}
+.ftab.on{border-color:var(--or);background:linear-gradient(135deg,rgba(var(--rgb),.16),transparent)}
+.pn{border:1px solid var(--bd);border-radius:22px;padding:24px;background:var(--card);min-height:300px}
+.sws{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 22px}.swb{width:48px;height:48px;border-radius:50%;border:3px solid transparent;outline:2px solid transparent;transition:.15s}
+.swb:hover{transform:scale(1.1)}.swb.on{outline-color:var(--tx);outline-offset:3px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:160px;margin:20px 0}
+.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;font-size:10px;color:var(--mu)}
+.bars i{width:100%;min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(var(--am),var(--or))}
+.cwrap{overflow-x:auto;margin-top:28px}table.tb{width:100%;border-collapse:collapse;border:1px solid var(--bd);background:var(--card);border-radius:18px;overflow:hidden}
+.tb th,.tb td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--bd)}.tb th{color:var(--mu);font-weight:600;font-size:13px;background:var(--bg2)}
+.tb tr[data-id]{cursor:pointer}.tb tr[data-id]:hover{background:var(--bg2)}.ok{color:#22c55e;font-weight:800}
+details{border:1px solid var(--bd);border-radius:16px;background:var(--card);padding:16px 20px;margin-top:10px}details[open]{border-color:rgba(var(--rgb),.5)}
+summary{cursor:pointer;font-weight:600}details p{color:var(--mu);margin-top:10px}
+.fin{text-align:center;margin-top:110px;padding:70px 20px;border:1px solid var(--bd);border-radius:32px;background:radial-gradient(60% 100% at 50% 0,rgba(var(--rgb),.22),transparent),var(--card)}
+.fin h2{font-size:clamp(28px,4.5vw,52px);letter-spacing:-1.8px}.fl{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:8px}.fl a{color:var(--mu);text-decoration:none}.fl a:hover{color:var(--tx)}
+@media(max-width:760px){.fx{grid-template-columns:1fr}.claim{flex-wrap:wrap;padding:12px}}
+
+/* TOOLIFY COMMUNITY + AI */
+.community-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin:26px 0}
+.community-card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;min-width:0}
+.community-card h2{font-size:22px;margin-bottom:7px}.community-card p{color:var(--mu);font-size:13px}
+.community-card input,.community-card textarea,.community-card select{width:100%;background:var(--bg2);border:1px solid var(--bd);border-radius:11px;padding:12px;margin:7px 0;color:var(--tx)}
+.community-card textarea{min-height:84px;resize:vertical}
+.community-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.ai-log{height:260px;overflow:auto;background:var(--bg2);border:1px solid var(--bd);border-radius:13px;padding:12px;margin:13px 0;display:flex;flex-direction:column;gap:10px}
+.ai-msg{max-width:95%;padding:10px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.ai-msg.user{align-self:flex-end;background:var(--gl);border:1px solid var(--or)}
+.ai-msg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--bd)}
+.ai-compose{display:flex;gap:8px}.ai-compose input{flex:1;min-width:0;margin:0}
+.suggest-list{display:grid;gap:9px;margin-top:14px}
+.suggest-item{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--bd);border-radius:12px;padding:12px;background:var(--bg2)}
+.suggest-vote{border:1px solid var(--bd);border-radius:9px;padding:7px 9px;background:var(--card);min-width:48px}
+.suggest-item strong{display:block}.suggest-item small{color:var(--mu)}
+.auth-state{font-size:12px;color:var(--mu);margin-top:10px}
+@media(max-width:760px){.community-grid{grid-template-columns:1fr}.community-card{padding:16px}}
+
+</style>
+
+<style id="toolify-ultimate">
+:root{--tl-glow:rgba(var(--rgb),.24)}
+body{letter-spacing:-.01em}
+header{box-shadow:0 10px 35px rgba(0,0,0,.12)}
+.nav{max-width:1360px}
+.logo span{width:36px;height:36px;border-radius:12px;font-size:17px}
+.hero{padding-top:88px}
+.hero h1{max-width:980px}
+.hero p{line-height:1.75}
+.st{position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.st:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-65px;top:-65px;background:var(--gl);filter:blur(5px)}
+.st:hover{transform:translateY(-3px);border-color:rgba(var(--rgb),.45)}
+.card{min-height:220px;padding:22px}
+.card:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.card h3{font-size:18px}
+.card p{line-height:1.6}
+.grid{gap:18px}
+.cats{position:relative}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.toolbar .tool-count{color:var(--mu);font-size:13px;margin-right:auto}
+.toolbar select{width:auto;min-width:170px;padding:9px 12px}
+.tool-toggle{border:1px solid var(--bd);background:var(--bg2);border-radius:11px;padding:9px 12px;color:var(--mu)}
+.tool-toggle.on{color:var(--or);border-color:var(--or);background:var(--gl)}
+.grid.compact{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.grid.compact .card{min-height:175px;padding:15px;border-radius:17px}
+.grid.compact .ic{width:40px;height:40px;font-size:18px}
+#command-palette{position:fixed;inset:0;z-index:300;background:rgba(3,3,5,.78);backdrop-filter:blur(14px);display:none;align-items:flex-start;justify-content:center;padding:12vh 18px 24px}
+#command-palette.open{display:flex}
+.cp-box{width:min(650px,100%);background:var(--card);border:1px solid var(--bd);border-radius:22px;box-shadow:0 30px 100px #0008;overflow:hidden}
+.cp-top{padding:15px;border-bottom:1px solid var(--bd);display:flex;gap:10px;align-items:center}
+.cp-top input{background:var(--bg2);border:0;font-size:16px}
+.cp-results{max-height:55vh;overflow:auto;padding:8px}
+.cp-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:12px;background:none;text-align:left}
+.cp-item:hover,.cp-item.active{background:var(--gl)}
+.cp-item .cp-ic{width:38px;height:38px;border-radius:11px;background:var(--bg2);display:grid;place-items:center}
+.cp-item small{display:block;color:var(--mu)}
+.cp-foot{padding:10px 15px;border-top:1px solid var(--bd);font-size:12px;color:var(--mu)}
+#backtop{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border:1px solid var(--bd);border-radius:15px;background:var(--card);box-shadow:0 10px 35px #0003;display:none}
+#backtop.show{display:grid;place-items:center}
+#daily{border:1px solid rgba(var(--rgb),.35);border-radius:20px;padding:20px;background:linear-gradient(120deg,var(--gl),transparent 65%),var(--card);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#daily .daily-copy{flex:1;min-width:190px}
+#daily p{color:var(--mu);font-size:13px}
+#daily .daily-icon{font-size:34px;width:58px;height:58px;border-radius:17px;background:var(--bg2);display:grid;place-items:center}
+#quicklinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#quicklinks a{color:var(--mu);font-size:13px;text-decoration:none;border:1px solid var(--bd);padding:6px 11px;border-radius:999px}
+#quicklinks a:hover{color:var(--or);border-color:var(--or)}
+@media(max-width:640px){.hero{padding-top:48px}.grid{grid-template-columns:1fr}.toolbar{align-items:stretch}.toolbar select{flex:1}.toolbar .tool-count{width:100%}#daily{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){#command-palette *,.st,.card{transition:none!important}}
+</style>
+
+
+<style id="toolify-nebula-redesign">
+:root{--rgb:124,76,255;--or:#9b6cff;--am:#36c8ff;--ac:#8b5cf6;--ai:#090817;--bg:#070817;--bg2:#101329;--card:#10152d;--tx:#f5f5ff;--mu:#9299bb;--bd:rgba(143,151,255,.15);--gl:rgba(124,76,255,.2);--ov:rgba(3,4,15,.84);color-scheme:dark}
+[data-theme=light]{--bg:#f4f5ff;--bg2:#e9ecfb;--card:#fff;--tx:#171a35;--mu:#66708e;--bd:#dce1f4;--gl:rgba(124,76,255,.1);--ov:rgba(18,20,45,.55);color-scheme:light}
+html{scroll-padding-top:95px}body{background:var(--bg);letter-spacing:-.015em;overflow-x:hidden}body::before{z-index:0;opacity:.65;background:radial-gradient(ellipse at 75% 4%,rgba(44,91,255,.16),transparent 38%),radial-gradient(ellipse at 50% 0%,rgba(139,70,255,.18),transparent 42%),linear-gradient(rgba(138,147,255,.035) 1px,transparent 1px) 0 0/54px 54px,linear-gradient(90deg,rgba(138,147,255,.035) 1px,transparent 1px) 0 0/54px 54px;mask:none}
+header{position:fixed;inset:0 auto 0 0;width:254px;height:100vh;z-index:80;background:rgba(8,10,29,.92);border-right:1px solid rgba(144,145,255,.16);border-bottom:0;backdrop-filter:blur(24px);box-shadow:18px 0 60px rgba(0,0,0,.18)}[data-theme=light] header{background:rgba(248,249,255,.94)}
+.nav{height:100%;max-width:none;margin:0;padding:24px 16px 18px;display:flex;align-items:stretch;flex-direction:column;gap:12px}.logo{font-size:20px;letter-spacing:-.7px;padding:4px 8px 22px;border-bottom:1px solid var(--bd)}.logo span{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#a855f7,#4f46e5 60%,#22d3ee);color:#fff;font-size:19px;box-shadow:0 0 32px rgba(124,76,255,.55)}
+.nav .search{display:none}.nav .nl{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:13px;font-size:13px;color:#aab0d0;border:1px solid transparent;transition:.2s}.nav .nl::before{content:'✦';width:18px;color:#818cf8;font-size:15px}.nav .nl:hover,.nav .nl:focus-visible{background:rgba(124,76,255,.13);border-color:rgba(139,92,246,.25);color:#fff}.nav .nl[href="#outils"]{margin-top:12px}.nav .ib{margin-top:auto;width:100%;height:43px;border-radius:13px}
+#toolify-topbar{position:fixed;z-index:70;top:0;left:254px;right:0;height:76px;padding:0 34px;display:flex;align-items:center;gap:16px;background:rgba(7,8,23,.78);border-bottom:1px solid var(--bd);backdrop-filter:blur(22px)}[data-theme=light] #toolify-topbar{background:rgba(245,246,255,.85)}#toolify-topbar .search{display:block;max-width:620px;width:min(55vw,620px);margin:0}#toolify-topbar .search input{height:46px;border-radius:15px;background:rgba(19,23,51,.88);border-color:rgba(145,151,255,.2)}#toolify-topbar .top-spacer{flex:1}#toolify-topbar .top-pill{display:flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid var(--bd);border-radius:13px;background:var(--card);font-size:12px;color:var(--mu)}#toolify-topbar .top-pill b{color:var(--tx)}#toolify-topbar .top-live{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399}
+.wrap{position:relative;z-index:1;max-width:none;margin:0 0 0 254px;padding:76px clamp(22px,3vw,48px) 80px}.hero{text-align:left;position:relative;overflow:hidden;padding:54px clamp(24px,3vw,46px) 28px;margin:0 -1px 0;border:1px solid rgba(132,111,255,.25);border-radius:0 0 30px 30px;background:radial-gradient(ellipse at 78% 30%,rgba(36,90,255,.19),transparent 34%),radial-gradient(ellipse at 62% 5%,rgba(139,70,255,.22),transparent 38%),linear-gradient(115deg,rgba(17,19,49,.97),rgba(8,12,34,.91));box-shadow:0 25px 80px rgba(22,16,75,.22)}.hero:after{content:'✦';position:absolute;right:9%;top:12%;font-size:190px;line-height:1;color:rgba(133,105,255,.1);text-shadow:0 0 90px rgba(69,111,255,.25);transform:rotate(-18deg);pointer-events:none}.hero>*{position:relative;z-index:1}.bdg{border-color:rgba(52,211,153,.22);background:rgba(16,185,129,.08);color:#b4f4d9}.hero h1{font-size:clamp(36px,4.2vw,62px);max-width:790px;letter-spacing:-2.8px;line-height:1.04;margin:22px 0 0}.hero h1 b{background:linear-gradient(100deg,#c084fc,#818cf8 50%,#38bdf8);background-clip:text;-webkit-background-clip:text}.hero p{margin:17px 0 0;font-size:16px;max-width:610px;line-height:1.7}.claim{margin:25px 0 0;max-width:470px;border-radius:14px}.cta{justify-content:flex-start;margin-top:22px}.btn{background:linear-gradient(110deg,#8b5cf6,#4f7cff 75%,#22b8e8);color:#fff;box-shadow:0 9px 28px rgba(91,74,255,.32);border-radius:12px}.btn.g{background:rgba(25,29,62,.85);border-color:var(--bd);color:var(--tx)}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:32px}.st{border-radius:18px;padding:18px 20px;background:linear-gradient(145deg,rgba(24,28,64,.96),rgba(13,17,42,.96));border-color:rgba(132,142,255,.18);box-shadow:0 12px 34px rgba(0,0,0,.12)}.st b{font-size:32px;background:linear-gradient(100deg,#c084fc,#60a5fa);background-clip:text;-webkit-background-clip:text}.st span{font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+section{margin-top:42px}.sh{margin-bottom:20px}.sh h2,section>h2{font-size:24px;letter-spacing:-.7px}.cats{gap:8px;margin:0 0 12px}.cat{border-radius:12px;background:rgba(20,24,54,.85);border-color:rgba(142,150,255,.16);padding:10px 16px}.cat.on{background:linear-gradient(120deg,#8b5cf6,#526bff);color:#fff;box-shadow:0 8px 25px rgba(93,78,255,.3)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.card{min-height:208px;border-radius:19px;padding:19px;background:linear-gradient(155deg,rgba(20,25,55,.98),rgba(12,16,39,.98));border-color:rgba(135,145,255,.16);box-shadow:0 12px 34px rgba(0,0,0,.1)}.card:hover{transform:translateY(-5px);border-color:rgba(139,110,255,.65);box-shadow:0 18px 48px rgba(77,61,190,.22)}.ic{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,rgba(139,92,246,.25),rgba(56,189,248,.09));border-color:rgba(139,110,255,.26)}.card h3{font-size:16px}.card p{font-size:13px;line-height:1.55}.tag{border-radius:8px}.op{color:#a78bfa}
+#daily{border-radius:18px;background:linear-gradient(105deg,rgba(98,58,204,.18),rgba(20,39,99,.25)),var(--card);border-color:rgba(139,110,255,.3)}.daily-icon{color:#c4b5fd}#communaute,.community-card{border-radius:20px;background:linear-gradient(145deg,rgba(20,25,55,.98),rgba(12,16,39,.98));border-color:var(--bd)}.community-card h2{font-size:20px}.community-card input,.community-card textarea,.community-card select{border-radius:12px}.pg{scroll-margin-top:100px}.pg h2{font-size:clamp(27px,3vw,40px)}.pn,.ftab,.st,.hi,details{border-radius:17px}.ftab.on{background:linear-gradient(120deg,rgba(139,92,246,.18),transparent)}.fin{border-radius:25px;background:radial-gradient(60% 100% at 50% 0,rgba(124,76,255,.22),transparent),var(--card);border-color:rgba(139,110,255,.2)}footer{margin-left:254px;background:rgba(7,8,23,.5);border-color:var(--bd)}.modal .box{border-radius:22px}.mh{background:linear-gradient(120deg,rgba(139,92,246,.18),transparent)}#toast{background:linear-gradient(110deg,#8b5cf6,#4f7cff);color:#fff}#backtop{border-radius:15px;background:#171b3d;border-color:rgba(139,110,255,.3)}
+/* Structure des sections: le catalogue est la zone centrale, les espaces annexes restent accessibles. */
+#outils{margin-top:48px}#outils .sh h2:before{content:'✦';color:#a78bfa;margin-right:10px}#communaute{margin-top:48px;padding:18px}#compte{margin-top:18px!important}
+@media(max-width:900px){header{width:78px}.nav{padding:18px 9px}.logo{font-size:0;justify-content:center;padding:4px 0 18px}.logo span{width:43px;height:43px}.nav .nl{font-size:0;justify-content:center;padding:13px 8px}.nav .nl::before{font-size:18px}.nav .ib{font-size:0}.nav .ib:after{content:'◐';font-size:18px}#toolify-topbar{left:78px;padding:0 18px}.wrap{margin-left:78px}footer{margin-left:78px}}
+@media(max-width:640px){header{width:100%;height:64px;inset:auto 0 0;border-right:0;border-top:1px solid var(--bd);background:rgba(8,10,29,.96)}.nav{height:64px;padding:6px 8px;flex-direction:row;align-items:center;justify-content:space-around;gap:3px}.logo{display:none}.nav .nl{font-size:0;margin:0!important;padding:10px;flex:1;justify-content:center}.nav .nl::before{font-size:18px}.nav .nl[href="#fonctionnalites"],.nav .nl[href="#classement"],.nav .nl[href="#comparer"],.nav .nl[href="#faq"]{display:none}.nav .ib{margin:0;width:42px;flex:none}#toolify-topbar{left:0;height:64px;padding:0 12px}#toolify-topbar .search{width:100%;max-width:none}#toolify-topbar .top-pill{display:none}.wrap{margin:0;padding:64px 14px 90px}.hero{padding:34px 20px 24px;border-radius:0 0 22px 22px}.hero h1{font-size:38px;letter-spacing:-1.8px}.hero p{font-size:14px}.hero:after{font-size:120px;right:2%;top:20%}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.st{padding:14px}.st b{font-size:26px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{min-height:205px;padding:14px;border-radius:15px}.card h3{font-size:14px}.card p{font-size:12px}.ic{width:42px;height:42px}section{margin-top:32px}.community-grid{grid-template-columns:1fr}footer{margin:0 0 64px}.fin{padding:42px 14px}.claim{margin-left:0;margin-right:0}.claim .btn{width:100%}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.hero h1{font-size:33px}.cta .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="#" id="lg" aria-label="TOOLIFY, retour à l'accueil"><span>T</span>TOOLIFY</a>
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher parmi les outils… (Ctrl K)" aria-label="Rechercher un outil" autocomplete="off"><kbd>Ctrl K</kbd></div>
+    <a class="nl" href="#outils">Outils</a><a class="nl" href="#communaute">IA & idées</a><a class="nl" href="#compte">Compte</a><a class="nl" href="#fonctionnalites">Fonctionnalités</a><a class="nl" href="#classement">Classement</a><a class="nl" href="#comparer">Comparer</a><a class="nl" href="#faq">Aide</a>
+    <button class="ib" id="tb" aria-label="Changer de thème"></button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" style="margin-top:0">
+    <span class="bdg"><i></i><b id="bd" style="font-weight:400">Gratuit · sans compte</b></span>
+    <h1>Tous vos outils en ligne, <b>au même endroit.</b></h1>
+    <p id="hp"></p>
+    <div class="claim"><span>toolify/</span><input id="cn" maxlength="20" placeholder="ton-pseudo" aria-label="Ton pseudo" autocomplete="off"><button class="btn" id="cb">Créer mon espace →</button></div>
+    <div class="cta"><button class="btn" data-id="speed">⚡ Tester ma connexion</button><button class="btn g" data-id="integrite">🩺 Vérifier un fichier</button><button class="btn g" data-id="virus">🦠 Analyser un fichier suspect</button><button class="btn g" data-rnd>🎲 Outil au hasard</button></div>
+    <div id="stats" class="stats"></div>
+  </section>
+  <div id="dash"></div>
+  <section class="community-grid" id="communaute" aria-label="Communauté TOOLIFY">
+    <article class="community-card">
+      <h2>✦ TOOLIFY AI</h2>
+      <p>Un assistant pour expliquer, rédiger, coder, analyser et t’aider à utiliser les outils.</p>
+      <div class="ai-log" id="ai-log" aria-live="polite"><div class="ai-msg bot">Salut ! Je suis TOOLIFY AI. Configure le serveur IA pour activer les réponses intelligentes. Je peux ensuite t’aider sur de nombreux sujets.</div></div>
+      <form id="ai-form"><div class="ai-compose"><input id="ai-prompt" maxlength="4000" placeholder="Pose ta question à TOOLIFY AI…" required><button class="btn" type="submit" id="ai-send">Envoyer</button></div></form>
+      <div class="community-actions"><button class="tool-toggle" type="button" id="ai-clear">Effacer la conversation</button></div>
+      <div class="auth-state" id="ai-status">IA : en attente de configuration du serveur sécurisé.</div>
+    </article>
+    <article class="community-card">
+      <h2>💡 Boîte à idées</h2>
+      <p>Propose une fonctionnalité, vote pour les idées des autres et aide TOOLIFY à évoluer.</p>
+      <form id="suggest-form">
+        <input id="suggest-title" maxlength="90" placeholder="Quelle fonctionnalité ajouter ?" required>
+        <textarea id="suggest-desc" maxlength="500" placeholder="Décris ton idée (facultatif)…"></textarea>
+        <div class="community-actions"><button class="btn" type="submit">＋ Publier mon idée</button><button class="tool-toggle" type="button" id="suggest-sort">Trier : populaires</button></div>
+      </form>
+      <div class="suggest-list" id="suggest-list"></div>
+      <div class="auth-state" id="suggest-status">Mode local sur cet appareil. La publication publique nécessite le serveur communautaire.</div>
+    </article>
+  </section>
+  <section class="community-card" id="compte" style="margin:0 0 25px">
+    <h2>👤 Ton compte TOOLIFY</h2>
+    <p>Connexion et inscription sécurisées. Les identifiants sont gérés par Supabase Auth lorsque le projet est configuré.</p>
+    <form id="auth-form">
+      <div class="community-actions"><input id="auth-email" type="email" placeholder="Adresse e-mail" autocomplete="email" required style="flex:1;min-width:190px"><input id="auth-password" type="password" placeholder="Mot de passe (8 caractères minimum)" minlength="8" autocomplete="current-password" required style="flex:1;min-width:190px"></div>
+      <div class="community-actions"><button class="btn" type="submit" id="auth-login">Se connecter</button><button class="tool-toggle" type="button" id="auth-signup">Créer un compte</button><button class="tool-toggle" type="button" id="auth-logout" hidden>Se déconnecter</button></div>
+    </form>
+    <div class="auth-state" id="auth-status">Connexion en attente de configuration.</div>
+  </section>
+  <section id="daily" aria-label="Défi du jour"></section>
+  <section id="outils">
+    <div class="sh"><h2>Tous les outils</h2></div>
+    <div class="toolbar" id="toolbar"><span class="tool-count" id="tool-count"></span><button class="tool-toggle" id="fav-filter" type="button">☆ Favoris uniquement</button><select id="sort-tools" aria-label="Trier les outils"><option value="default">Tri : recommandé</option><option value="az">Nom : A → Z</option><option value="za">Nom : Z → A</option><option value="used">Plus utilisés</option><option value="new">Nouveautés</option></select><button class="tool-toggle" id="compact-toggle" type="button">▦ Vue compacte</button><button class="tool-toggle" id="palette-open" type="button">⌘ Commandes</button></div><div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section class="pg" id="fonctionnalites"><span class="ey">Fonctionnalités</span><h2>À toi de jouer.</h2><p class="sub">Choisis tes couleurs, suis ton usage et emporte tes données. Tout reste sur ton appareil.</p><div class="fx"><div id="ft"></div><div class="pn" id="pn"></div></div></section>
+  <section class="pg" id="classement"><span class="ey">Classement</span><h2>Tes outils en tête</h2><p class="sub">Les outils que tu ouvres le plus, calculés sur cet appareil.</p><div class="cwrap" id="rk"></div></section>
+  <section class="pg" id="comparer"><span class="ey">Comparer</span><h2>Pourquoi TOOLIFY</h2><div id="cp"></div></section>
+  <section class="pg" id="faq"><span class="ey">Centre d’aide</span><h2>Une question ?</h2><div id="fq"></div></section>
+  <div class="fin"><h2>Tout commence par un outil.</h2><div class="cta"><a class="btn" href="#outils" style="text-decoration:none">Parcourir les outils</a><button class="btn g" data-rnd>🎲 Surprends-moi</button></div></div>
+  <input type="file" id="imp" accept=".json" hidden>
+</main>
+<footer><div class="fl"><a href="#outils">Outils</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#classement">Classement</a><a href="#comparer">Comparer</a><a href="#faq">Centre d’aide</a></div><p style="margin-top:14px">© 2026 TOOLIFY · Outils gratuits, sans compte ni publicité.</p></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <div class="mh"><h2 id="mt"></h2><button class="ib" id="mc" aria-label="Fermer">✕</button></div>
+    <div class="mb" id="mb"></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="command-palette" role="dialog" aria-modal="true" aria-label="Palette de commandes"><div class="cp-box"><div class="cp-top"><span>⌘</span><input id="cp-search" placeholder="Rechercher un outil ou une action…" autocomplete="off"><button class="ib" id="cp-close" aria-label="Fermer">✕</button></div><div class="cp-results" id="cp-results"></div><div class="cp-foot">↑ ↓ naviguer · Entrée ouvrir · Échap fermer · Ctrl/⌘ K</div></div></div>
+<button id="backtop" aria-label="Retour en haut">↑</button>
+<script>
+/* Stockage local : favoris, historique, compteurs d'utilisation. Aucune donnée saisie dans les outils n'est conservée. */
+const S={
+  get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+/* Chaque outil : champs [id, libellé, type(ta|t|n|d|c|k), défaut] + actions [libellé, fonction(valeurs)].
+   Une fonction renvoie du texte, {html}, ou lève une erreur affichée à l'utilisateur. */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TOOLS=[];
+const T=(id,nom,cat,ic,desc,o={})=>TOOLS.push({id,nom,cat,ic,desc,...o});
+const X=(id,nom,cat,ic,desc,fn,b='Exécuter',fields,o={})=>T(id,nom,cat,ic,desc,{modes:[[b,fn]],fields,...o});
+const rnd=(n,c)=>{let o='';const lim=Math.floor(2**32/c.length)*c.length,a=new Uint32Array(1);while(o.length<n){crypto.getRandomValues(a);if(a[0]<lim)o+=c[a[0]%c.length]}return o};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const hash=a=>async v=>{if(!v.a)throw'Saisissez un texte.';if(!crypto.subtle)throw'API crypto indisponible (HTTPS requis).';return hex(await crypto.subtle.digest(a,new TextEncoder().encode(v.a)))};
+const eur=x=>(Math.round(x*100)/100).toFixed(2)+' €';
+const num=v=>{for(const k in v)if(typeof v[k]==='number'&&isNaN(v[k]))throw'Renseignez toutes les valeurs.'};
+const b64e=t=>btoa(unescape(encodeURIComponent(t)));
+const b64d=t=>{try{return decodeURIComponent(escape(atob(t.trim())))}catch(e){throw'Texte Base64 invalide.'}};
+const M={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+const MR=Object.fromEntries(Object.entries(M).map(([k,v])=>[v,k]));
+const TA=[['a','Texte','ta']];
+
+/* ===== Les 8 outils d'origine ===== */
+X('mots','Compteur de mots','Texte','📝','Mots, caractères, phrases et temps de lecture.',v=>{const t=v.a,w=t.trim()?t.trim().split(/\s+/).length:0;return `Mots : ${w}\nCaractères : ${t.length}\nSans espaces : ${t.replace(/\s/g,'').length}\nPhrases : ${t.split(/[.!?]+/).filter(x=>x.trim()).length}\nLecture : ${Math.ceil(w/200)} min`},'Compter',TA,{live:1});
+T('maj','Majuscules / Minuscules','Texte','🔠','Convertir en majuscules, minuscules ou Au Titre.',{modes:[['MAJUSCULES',v=>v.a.toUpperCase()],['minuscules',v=>v.a.toLowerCase()],['Au Titre',v=>v.a.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())]],fields:TA});
+T('base64','Encodage Base64','Internet','🔐','Encoder ou décoder du Base64.',{modes:[['Encoder',v=>b64e(v.a)],['Décoder',v=>b64d(v.a)]],fields:TA});
+T('url','Encodage URL','Internet','🔗','Encoder ou décoder une URL.',{modes:[['Encoder',v=>encodeURIComponent(v.a)],['Décoder',v=>{try{return decodeURIComponent(v.a)}catch(e){throw'Contenu invalide.'}}]],fields:TA});
+X('motdepasse','Générateur de mot de passe','Sécurité','🔑','Mot de passe aléatoire, généré localement et jamais stocké.',v=>{let c='';if(v.up)c+='ABCDEFGHJKLMNPQRSTUVWXYZ';if(v.lo)c+='abcdefghijkmnopqrstuvwxyz';if(v.nu)c+='23456789';if(v.sy)c+='!@#$%^&*_-+=?';if(!c)throw'Cochez au moins une option.';return rnd(Math.min(64,Math.max(6,v.len|0||16)),c)},'Générer',[['len','Longueur (6 à 64)','n',16],['up','A-Z','k'],['lo','a-z','k'],['nu','0-9','k'],['sy','!@#$','k']]);
+X('qr','Générateur QR Code','Image','📱','QR code à partir d’un lien ou d’un texte (service externe : api.qrserver.com).',v=>{const t=v.a.trim();if(!t)throw'Saisissez un lien ou un texte.';const u='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(t);return{html:`<img src="${u}" width="220" height="220" alt="QR Code"><br><a href="${u}&download=1" target="_blank" rel="noopener">Ouvrir / enregistrer l'image</a>`}},'Générer le QR code',[['a','Lien ou texte','t']]);
+X('couleur','Convertisseur de couleurs','Image','🎨','HEX, RGB, HSL et CMYK instantanément.',v=>{const h=v.c,r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16),R=r/255,G=g/255,B=b/255,mx=Math.max(R,G,B),mn=Math.min(R,G,B),d=mx-mn;let hu=0;if(d){hu=mx===R?((G-B)/d+(G<B?6:0)):mx===G?((B-R)/d+2):((R-G)/d+4);hu*=60}const l=(mx+mn)/2,s=d?d/(1-Math.abs(2*l-1)):0,k=1-mx,cm=k===1?[0,0,0]:[(1-R-k)/(1-k),(1-G-k)/(1-k),(1-B-k)/(1-k)];return `HEX : ${h.toUpperCase()}\nRGB : rgb(${r}, ${g}, ${b})\nHSL : hsl(${Math.round(hu)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)\nCMJN : ${[...cm,k].map(x=>Math.round(x*100)+'%').join(', ')}`},'Convertir',[['c','Couleur','c','#3b82f6']],{live:1});
+T('pourcent','Calculateur de pourcentage','Calcul','%','Pourcentages, variations et inverse.',{fields:[['v1','Valeur','n'],['v2','Nombre','n']],modes:[['X % de Y',v=>{num(v);return `${v.v2} % de ${v.v1} = ${+(v.v1*v.v2/100).toFixed(4)}`}],['Variation %',v=>{num(v);if(!v.v1)throw'Valeur de départ nulle.';return `Variation de ${v.v1} à ${v.v2} = ${(((v.v2-v.v1)/Math.abs(v.v1))*100).toFixed(2)} %`}],['Inverse',v=>{num(v);if(!v.v1)throw'Division par zéro.';return `${v.v1} est ${((v.v2/v.v1)*100).toFixed(2)} % de ${v.v2}`}]]});
+
+/* ===== Texte ===== */
+X('lignes','Compteur de lignes','Texte','☰','Nombre de lignes totales et non vides.',v=>{const l=v.a?v.a.split(/\r?\n/):[];return `Lignes : ${l.length}\nNon vides : ${l.filter(x=>x.trim()).length}`},'Compter',TA,{live:1});
+X('espaces','Suppression des espaces inutiles','Texte','✂️','Espaces multiples, début et fin de lignes.',v=>v.a.split('\n').map(l=>l.replace(/\s+/g,' ').trim()).join('\n').trim(),'Nettoyer',TA);
+X('inverser','Inversion de texte','Texte','🔄','Retourne le texte caractère par caractère.',v=>[...v.a].reverse().join(''),'Inverser',TA);
+X('lorem','Générateur Lorem Ipsum','Texte','📄','Paragraphes de texte factice.',v=>{const n=Math.min(20,Math.max(1,v.n|0||3)),w='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim minim veniam quis nostrud exercitation ullamco laboris nisi aliquip commodo consequat'.split(' ');return Array.from({length:n},(_,i)=>{const s=Array.from({length:45},()=>w[Math.random()*w.length|0]);if(!i)s.splice(0,5,...'lorem ipsum dolor sit amet'.split(' '));const p=s.join(' ');return p[0].toUpperCase()+p.slice(1)+'.'}).join('\n\n')},'Générer',[['n','Paragraphes (1 à 20)','n',3]]);
+X('morse','Texte en Morse','Texte','📡','Convertit un texte en code Morse.',v=>v.a.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split('').map(c=>c===' '?'/':M[c]||'').filter(Boolean).join(' '),'Convertir',TA);
+X('morse2','Morse en texte','Texte','📡','Décode du Morse (lettres séparées par un espace, mots par « / »).',v=>v.a.trim().split(/\s+/).map(c=>c==='/'?' ':MR[c]||'?').join(''),'Décoder',[['a','Code Morse','ta']]);
+T('json','Formateur JSON','Développement','{}','Valider, indenter ou minifier du JSON.',{modes:[['Formater',v=>JSON.stringify(JSON.parse(v.a),null,2)],['Minifier',v=>JSON.stringify(JSON.parse(v.a))]],fields:TA});
+
+/* ===== Sécurité ===== */
+X('sha256','Hash SHA-256','Sécurité','#️⃣','Empreinte SHA-256 calculée localement.',hash('SHA-256'),'Hacher',TA);
+X('sha512','Hash SHA-512','Sécurité','#️⃣','Empreinte SHA-512 calculée localement.',hash('SHA-512'),'Hacher',TA);
+X('uuid','Générateur UUID','Sécurité','🆔','UUID v4 aléatoires.',v=>Array.from({length:Math.min(50,Math.max(1,v.n|0||1))},()=>crypto.randomUUID()).join('\n'),'Générer',[['n','Quantité (1 à 50)','n',1]]);
+T('cles','Générateur de clés aléatoires','Sécurité','🗝️','Clés aléatoires en hexadécimal ou Base64.',{fields:[['n','Taille en octets (8 à 128)','n',32]],modes:[['Hex',v=>{const a=crypto.getRandomValues(new Uint8Array(Math.min(128,Math.max(8,v.n|0||32))));return hex(a)}],['Base64',v=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(Math.min(128,Math.max(8,v.n|0||32))))))]]});
+X('force','Vérificateur de robustesse','Sécurité','🛡️','Estimation de l’entropie, sans rien envoyer ni stocker.',v=>{const t=v.a;if(!t)throw'Saisissez un mot de passe.';let p=0;/[a-z]/.test(t)&&(p+=26);/[A-Z]/.test(t)&&(p+=26);/\d/.test(t)&&(p+=10);/[^\w]/.test(t)&&(p+=32);const b=Math.round(t.length*Math.log2(p||1));return `Entropie estimée : ${b} bits\nNiveau : ${b<40?'Faible':b<60?'Moyen':b<80?'Fort':'Très fort'}\n(estimation théorique : ne détecte pas les mots de passe courants)`},'Analyser',[['a','Mot de passe','t']]);
+
+/* ===== Calcul ===== */
+T('tva','Calculateur de TVA','Calcul','🧾','Passer du HT au TTC et inversement.',{fields:[['m','Montant (€)','n'],['r','Taux de TVA (%)','n',20]],modes:[['HT → TTC',v=>{num(v);const t=v.m*v.r/100;return `HT : ${eur(v.m)}\nTVA : ${eur(t)}\nTTC : ${eur(v.m+t)}`}],['TTC → HT',v=>{num(v);const h=v.m/(1+v.r/100);return `TTC : ${eur(v.m)}\nTVA : ${eur(v.m-h)}\nHT : ${eur(h)}`}]]});
+X('age','Calculateur d’âge','Calcul','🎂','Âge exact en années, mois et jours.',v=>{if(!v.d)throw'Choisissez une date.';const b=new Date(v.d),n=new Date();if(b>n)throw'Date dans le futur.';let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}return `${y} ans, ${m} mois, ${d} jours`},'Calculer',[['d','Date de naissance','d']]);
+X('dates','Différence entre deux dates','Calcul','📅','Nombre de jours entre deux dates.',v=>{if(!v.d1||!v.d2)throw'Choisissez les deux dates.';const j=Math.abs(Math.round((new Date(v.d2)-new Date(v.d1))/864e5));return `${j} jour(s)\n≈ ${(j/7).toFixed(1)} semaine(s)`},'Calculer',[['d1','Date de début','d'],['d2','Date de fin','d']]);
+
+/* ===== Internet ===== */
+X('htmlenc','Encodeur HTML','Internet','🌐','Échappe &, <, >, " et \'.',v=>esc(v.a),'Encoder',TA);
+X('htmldec','Décodeur HTML','Internet','🌐','Convertit les entités HTML en texte.',v=>new DOMParser().parseFromString(v.a,'text/html').documentElement.textContent,'Décoder',TA);
+X('jwt','Décodeur JWT','Internet','🪪','Lit l’en-tête et le contenu (la signature n’est pas vérifiée).',v=>{const p=v.a.trim().split('.');if(p.length<2)throw'JWT invalide.';try{const d=s=>JSON.stringify(JSON.parse(b64d(s.replace(/-/g,'+').replace(/_/g,'/'))),null,2);return `En-tête :\n${d(p[0])}\n\nContenu :\n${d(p[1])}`}catch(e){throw'JWT invalide.'}},'Décoder',TA);
+X('urlcheck','Vérificateur d’URL','Internet','✅','Valide le format et détaille l’adresse.',v=>{try{const u=new URL(v.a.trim());return `URL valide\nProtocole : ${u.protocol}\nHôte : ${u.hostname}\nChemin : ${u.pathname}\nParamètres : ${u.search||'aucun'}`}catch(e){throw'Format d’URL invalide.'}},'Vérifier',[['a','URL','t']]);
+
+/* ===== Développement ===== */
+X('mincss','Minificateur CSS','Développement','🗜️','Supprime commentaires et espaces superflus.',v=>v.a.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').replace(/\s*([{};,>])\s*/g,'$1').replace(/;}/g,'}').trim(),'Minifier',TA);
+X('regex','Testeur de Regex','Développement','🔍','Teste une expression régulière sur un texte.',v=>{if(!v.p)throw'Saisissez une expression.';const m=[...v.a.matchAll(new RegExp(v.p,v.f.includes('g')?v.f:v.f+'g'))];return m.length?`${m.length} correspondance(s) :\n`+m.map(x=>`• "${x[0]}" (position ${x.index})`).join('\n'):'Aucune correspondance.'},'Tester',[['p','Expression','t','\\w+'],['f','Options','t','g'],['a','Texte','ta']]);
+X('gradient','Générateur de gradients CSS','Développement','🌈','Dégradé linéaire prêt à copier.',v=>`background: linear-gradient(${v.g|0}deg, ${v.c1}, ${v.c2});`,'Générer',[['c1','Couleur 1','c','#7c3aed'],['c2','Couleur 2','c','#06b6d4'],['g','Angle (°)','n',135]],{live:1});
+
+/* ===== Étape 2 : sécurité des fichiers, réseau, utilitaires ===== */
+const mo=b=>b>=1e6?(b/1e6).toFixed(2)+' Mo':(b/1e3).toFixed(1)+' Ko';
+const asc=a=>String.fromCharCode(...a);
+const SIG=[['PNG',[0x89,0x50,0x4e,0x47],['png']],['JPEG',[0xff,0xd8,0xff],['jpg','jpeg']],['GIF',[0x47,0x49,0x46,0x38],['gif']],['PDF',[0x25,0x50,0x44,0x46],['pdf']],['ZIP / Office / APK',[0x50,0x4b,3,4],['zip','docx','xlsx','pptx','jar','apk']],['RAR',[0x52,0x61,0x72,0x21],['rar']],['7z',[0x37,0x7a,0xbc,0xaf],['7z']],['Exécutable Windows',[0x4d,0x5a],['exe','dll','scr','sys']],['Exécutable Linux',[0x7f,0x45,0x4c,0x46],['elf','so']],['MP3 (ID3)',[0x49,0x44,0x33],['mp3']],['RIFF (WebP/WAV/AVI)',[0x52,0x49,0x46,0x46],['webp','wav','avi']]];
+async function inspect(f){
+  if(!f)throw'Choisissez un fichier.';
+  const h=new Uint8Array(await f.slice(0,16).arrayBuffer()),t=new Uint8Array(await f.slice(Math.max(0,f.size-2048)).arrayBuffer());
+  return{ext:(f.name.split('.').pop()||'').toLowerCase(),sig:SIG.find(s=>s[1].every((x,i)=>h[i]===x)),t};
+}
+async function sha(f){if(f.size>3e8)throw'Fichier trop volumineux (300 Mo max) pour un calcul local.';if(!crypto.subtle)throw'API crypto indisponible (HTTPS requis).';return hex(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()))}
+
+X('integrite','Fichier corrompu ?','Sécurité','🩺','Vérifie la structure du fichier et son empreinte SHA-256, en local.',async v=>{
+  const f=v.f,{ext,sig,t}=await inspect(f),p=[],w=[];
+  if(!f.size)throw'Le fichier est vide (0 octet) : incomplet ou corrompu.';
+  if(sig){if(!sig[2].includes(ext))w.push(`Le contenu ressemble à « ${sig[0]} » mais l’extension est .${ext}`)}
+  else if(['png','jpg','jpeg','gif','pdf','zip','rar','7z','exe'].includes(ext))p.push(`En-tête illisible pour un fichier .${ext} : probablement corrompu.`);
+  const e=asc(t),k=sig&&sig[0];
+  if(k==='PDF'&&!e.includes('%%EOF'))p.push('Fin de PDF (%%EOF) absente : téléchargement incomplet ?');
+  if(k==='PNG'&&!e.includes('IEND'))p.push('Fin de PNG (IEND) absente : image tronquée.');
+  if(k==='JPEG'&&!(t[t.length-2]===0xff&&t[t.length-1]===0xd9))p.push('Fin de JPEG absente : image tronquée.');
+  if(k&&k.startsWith('ZIP')&&!e.includes('PK\x05\x06'))p.push('Répertoire central ZIP introuvable : archive tronquée ou corrompue.');
+  if(f.type.startsWith('image/')){try{await createImageBitmap(f)}catch(_){p.push('Le navigateur ne parvient pas à décoder cette image.')}}
+  const s=await sha(f);let c='';
+  if(v.x&&v.x.trim()){if(v.x.trim().toLowerCase()===s)c='✅ L’empreinte correspond à celle attendue.';else{c='❌ L’empreinte ne correspond PAS à celle attendue.';p.push('Empreinte différente : fichier modifié ou corrompu.')}}
+  return `Fichier : ${f.name} (${mo(f.size)})\nType détecté : ${k||'inconnu'}\nSHA-256 : ${s}${c?'\n'+c:''}\n\n`+(p.length?'❌ Problèmes :\n• '+p.join('\n• '):'✅ Aucune anomalie de structure détectée.')+(w.length?'\n\n⚠️ Avertissements :\n• '+w.join('\n• '):'')+'\n\nUne structure correcte ne garantit pas que tout le contenu est intact.';
+},'Vérifier',[['f','Fichier','f'],['x','Empreinte SHA-256 attendue (optionnel)','t']]);
+
+X('virus','Analyse de fichier suspect','Sécurité','🦠','Contrôles locaux et empreinte à chercher sur VirusTotal. Ce n’est pas un antivirus.',async v=>{
+  const f=v.f,{ext,sig}=await inspect(f),r=[];let sc=0;
+  const risky=['exe','scr','bat','cmd','com','pif','msi','vbs','vbe','js','jse','wsf','ps1','hta','jar','lnk','reg','dll','apk'],pt=f.name.toLowerCase().split('.');
+  if(risky.includes(ext)){sc+=2;r.push(`Extension exécutable (.${ext}).`)}
+  if(pt.length>2&&risky.includes(ext)&&['pdf','doc','docx','jpg','png','txt','xls','mp3','mp4'].includes(pt[pt.length-2])){sc+=3;r.push('Double extension trompeuse (ex. document.pdf.exe).')}
+  if(sig&&sig[0].startsWith('Exécutable')&&!sig[2].includes(ext)){sc+=3;r.push(`Programme déguisé : contenu exécutable mais extension .${ext}.`)}
+  if(/\u202e/.test(f.name)){sc+=3;r.push('Caractère d’inversion de texte dans le nom (technique de dissimulation).')}
+  if(f.size<3e6&&(risky.includes(ext)||['txt','html','htm','svg'].includes(ext))){const t=await f.text();
+    [[/powershell(\.exe)?\s+.*-e(nc|ncodedcommand)/i,'Commande PowerShell encodée'],[/FromBase64String|WScript\.Shell|ActiveXObject|certutil.*-urlcache|bitsadmin|mshta/i,'Appels système souvent utilisés par des malwares'],[/eval\s*\(\s*(atob|unescape|String\.fromCharCode)/i,'JavaScript obfusqué'],[/<script[\s\S]*?document\.cookie/i,'Script lisant les cookies']].forEach(([re,m])=>{if(re.test(t)){sc+=3;r.push(m+'.')}})}
+  const s=await sha(f);
+  return{html:esc(`Fichier : ${f.name} (${mo(f.size)})\nSHA-256 : ${s}\nSuspicion : ${sc>=5?'🔴 Élevée':sc>=2?'🟠 Moyenne':'🟢 Faible'}\n\n`+(r.length?'• '+r.join('\n• '):'Aucun indice suspect dans le nom, l’en-tête ou le contenu texte.')+'\n\n⚠️ Analyse indicative : elle ne remplace pas un antivirus.\n')+`<a href="https://www.virustotal.com/gui/file/${s}" target="_blank" rel="noopener">Chercher cette empreinte sur VirusTotal</a> (seule l’empreinte est utilisée)`};
+},'Analyser',[['f','Fichier','f']]);
+
+X('phishing','Vérificateur de lien suspect','Sécurité','🎣','Indices de phishing dans une URL, sans la visiter.',v=>{
+  let u;try{u=new URL(v.a.trim())}catch(e){throw'URL invalide (ex. https://exemple.com).'}
+  const r=[],h=u.hostname;
+  if(u.protocol!=='https:')r.push('Pas de HTTPS.');
+  if(/^\d+\.\d+\.\d+\.\d+$/.test(h))r.push('Adresse IP au lieu d’un nom de domaine.');
+  if(h.includes('xn--'))r.push('Nom punycode : peut imiter des lettres d’une autre langue.');
+  if(v.a.includes('@'))r.push('Contient « @ » : le vrai site est après ce symbole.');
+  if(h.split('.').length>4)r.push('Beaucoup de sous-domaines.');
+  if(/\.(zip|top|xyz|click|work|country|gq|tk|ml)$/.test(h))r.push('Extension de domaine souvent abusée.');
+  if(/^(bit\.ly|tinyurl\.com|t\.co|goo\.gl|is\.gd|cutt\.ly)$/.test(h))r.push('Lien raccourci : destination cachée.');
+  if(/(login|verify|secure|account|update|banque|paypal|password)/i.test(u.pathname+h)&&r.length)r.push('Mots d’alerte courants (login, verify, secure…).');
+  if(u.href.length>120)r.push('URL très longue.');
+  return `Domaine : ${h}\n`+(r.length?`⚠️ ${r.length} indice(s) :\n• `+r.join('\n• '):'✅ Aucun indice évident.')+'\n\nUn lien sans indice peut rester dangereux : ne saisissez jamais vos identifiants via un lien reçu.';
+},'Analyser',[['a','Lien','t']]);
+
+X('pii','Détecteur de données personnelles','Sécurité','🕵️','Repère e-mails, téléphones, IBAN, cartes bancaires… dans un texte, en local.',v=>{
+  const luhn=s=>{const d=s.replace(/\D/g,'');let t=0,a=0;for(let i=d.length-1;i>=0;i--){let n=+d[i];if(a&&(n*=2)>9)n-=9;t+=n;a=!a}return d.length>=13&&t%10===0};
+  const L=[['E-mail',/[\w.+-]+@[\w-]+\.[\w.-]+/g],['Téléphone',/(?<!\d\s?)(?:\+33|0033|0)\s?[1-9](?:[\s.-]?\d{2}){4}/g],['IBAN',/\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,3})?\b/g],['Adresse IP',/\b\d{1,3}(?:\.\d{1,3}){3}\b/g],['Carte bancaire (Luhn valide)',/\b(?:\d[ -]?){13,19}\b/g,luhn]],o=[];
+  L.forEach(([n,re,ck])=>{const m=(v.a.match(re)||[]).filter(ck||(()=>1));if(m.length)o.push(`${n} : ${m.length}\n   `+[...new Set(m)].slice(0,5).join('\n   '))});
+  return o.length?'⚠️ Données détectées :\n'+o.join('\n'):'✅ Aucune donnée personnelle courante détectée.';
+},'Rechercher',TA);
+
+/* ===== Réseau ===== */
+const CF='https://speed.cloudflare.com/';
+const meta=async()=>{try{return await(await fetch(CF+'meta')).json()}catch(e){return null}};
+function speedInit(){
+  const g=$('#go'),set=(k,x)=>$('#m_'+k).textContent=x,say=t=>$('#spi').textContent=t;
+  g.onclick=async()=>{
+    if(g.disabled)return;g.disabled=true;g.classList.add('run');g.textContent='…';['p','j','d','u'].forEach(k=>set(k,'–'));
+    let info='',d=0,u=0,ping=0,jit=0;
+    try{
+      say('Recherche du serveur…');const m=await meta();
+      info=m?`${m.clientIp||'IP inconnue'} · ${m.asOrganization||'fournisseur inconnu'} · ${[m.city,m.country].filter(Boolean).join(', ')}`:'Informations de connexion indisponibles';
+      say(info+(m&&typeof m.colo==='string'?` — serveur ${m.colo}`:''));
+      const ts=[];for(let i=0;i<8;i++){const t=performance.now();await fetch(CF+'__down?bytes=0&r='+Math.random(),{cache:'no-store'});ts.push(performance.now()-t)}
+      ts.shift();ping=Math.min(...ts);jit=ts.slice(1).reduce((a,x,i)=>a+Math.abs(x-ts[i]),0)/(ts.length-1);set('p',ping.toFixed(0));set('j',jit.toFixed(1));
+      const t0=performance.now(),ac=new AbortController();let n=0;setTimeout(()=>ac.abort(),8000);
+      await Promise.allSettled([0,1,2,3].map(async()=>{const r=await fetch(CF+'__down?bytes=50000000&r='+Math.random(),{cache:'no-store',signal:ac.signal}),rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;d=n*8/1e6/((performance.now()-t0)/1e3);set('d',d.toFixed(1))}}));
+      ac.abort();
+      await new Promise(res=>{const x=new XMLHttpRequest(),s=performance.now();x.open('POST',CF+'__up');x.upload.onprogress=e=>{u=e.loaded*8/1e6/((performance.now()-s)/1e3);set('u',u.toFixed(1))};x.onloadend=res;x.timeout=10000;x.send(new Uint8Array(12e6))});
+      if(!u)set('u','n/d');
+    }catch(e){say('Échec du test : vérifiez votre connexion ou désactivez votre bloqueur de publicités.')}
+    g.disabled=false;g.classList.remove('run');g.textContent='GO';
+    $('#o').textContent=d?`Ping : ${ping.toFixed(0)} ms\nGigue : ${jit.toFixed(1)} ms\nTéléchargement : ${d.toFixed(1)} Mb/s\nEnvoi : ${u?u.toFixed(1)+' Mb/s':'n/d'}\n${info}\n${new Date().toLocaleString('fr-FR')}`:'Aucune mesure disponible.';
+  };
+}
+T('speed','Test de connexion','Réseau','⚡','Ping, gigue, débit descendant et montant (service externe : speed.cloudflare.com).',{init:speedInit,ui:`<div class="sp"><button class="go" id="go" aria-label="Lancer le test">GO</button><p class="spi" id="spi">Cliquez sur GO pour mesurer votre connexion (environ 20 secondes, jusqu’à 200 Mo de données).</p><div class="mt"><div><b id="m_p">–</b><span>Ping (ms)</span></div><div><b id="m_j">–</b><span>Gigue (ms)</span></div><div><b id="m_d">–</b><span>Téléchargement (Mb/s)</span></div><div><b id="m_u">–</b><span>Envoi (Mb/s)</span></div></div></div><div class="out" id="o">Résultat…</div><div class="acts"><button class="btn g" data-act="copy">Copier</button><button class="btn g" data-act="reset">Réinitialiser</button></div>`});
+X('ip','Mon IP et ma connexion','Réseau','🌍','Adresse IP, fournisseur, localisation et état du réseau (service externe : Cloudflare).',async()=>{const m=await meta(),c=navigator.connection||{};if(!m)throw'Service injoignable (hors ligne ou bloqueur actif ?).';return `IP : ${m.clientIp}\nFournisseur : ${m.asOrganization||'?'} (AS${m.asn||'?'})\nLocalisation approximative : ${[m.city,m.region,m.country].filter(Boolean).join(', ')}\nProtocole : ${m.httpProtocol||'?'}\nÉtat : ${navigator.onLine?'en ligne':'hors ligne'}\nType estimé : ${c.effectiveType||'non communiqué'}\nDébit estimé : ${c.downlink?c.downlink+' Mb/s':'non communiqué'}\nLatence estimée : ${c.rtt!=null?c.rtt+' ms':'non communiquée'}`},'Afficher',[]);
+X('systeme','Infos navigateur et appareil','Réseau','💻','Navigateur, écran, processeur, langue et fuseau horaire.',()=>{const n=navigator;return `Navigateur : ${n.userAgent}\nLangue : ${n.language}\nFuseau : ${Intl.DateTimeFormat().resolvedOptions().timeZone}\nCœurs processeur : ${n.hardwareConcurrency||'?'}\nMémoire (approx.) : ${n.deviceMemory?n.deviceMemory+' Go':'non communiquée'}\nÉcran : ${screen.width}×${screen.height} (×${devicePixelRatio})\nCookies : ${n.cookieEnabled?'activés':'désactivés'}`},'Afficher',[]);
+
+/* ===== Utilitaires ===== */
+X('calc','Calculatrice','Calcul','🧮','Expressions avec + − × ÷ ( ) % et puissance ^.',v=>{const e=v.a.replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'.').replace(/\^/g,'**');if(!/^[\d+\-*/().%\s]+$/.test(e))throw'Caractères non autorisés.';const r=Function('"use strict";return ('+e+')')();if(!isFinite(r))throw'Résultat impossible.';return String(+r.toFixed(10))},'Calculer',[['a','Expression','t','(12+8)*3']]);
+X('tirage','Tirage au sort','Calcul','🎲','Tire au hasard dans une liste (un élément par ligne).',v=>{const l=v.a.split('\n').map(x=>x.trim()).filter(Boolean);if(!l.length)throw'Saisissez au moins un élément.';const n=Math.min(l.length,Math.max(1,v.n|0||1)),a=new Uint32Array(1);for(let i=l.length-1;i>0;i--){crypto.getRandomValues(a);const j=a[0]%(i+1);[l[i],l[j]]=[l[j],l[i]]}return l.slice(0,n).join('\n')},'Tirer',[['a','Liste','ta'],['n','Nombre à tirer','n',1]]);
+const U={m:['L',1],km:['L',1e3],cm:['L',.01],mm:['L',.001],mi:['L',1609.344],ft:['L',.3048],in:['L',.0254],kg:['M',1],g:['M',.001],lb:['M',.45359237],oz:['M',.028349523],'°C':['T'],'°F':['T'],K:['T']};
+X('unites','Convertisseur d’unités','Calcul','📏','Longueurs, masses et températures.',v=>{num(v);const a=U[v.f],b=U[v.t];if(a[0]!==b[0])throw'Unités incompatibles (ex. mètres → kilogrammes).';let r;if(a[0]==='T'){const c=v.f==='°C'?v.v:v.f==='°F'?(v.v-32)*5/9:v.v-273.15;r=v.t==='°C'?c:v.t==='°F'?c*9/5+32:c+273.15}else r=v.v*a[1]/b[1];return `${v.v} ${v.f} = ${+r.toFixed(6)} ${v.t}`},'Convertir',[['v','Valeur','n',1],['f','De','s','m',Object.keys(U)],['t','Vers','s','km',Object.keys(U)]]);
+
+(()=>{
+const Z=(id,nom,cat,ic,desc,fn,b,fields,o)=>X('z_'+id,nom,cat,ic,desc,fn,b||'Calculer',fields,o);
+const TX=(id,nom,ic,desc,fn)=>Z(id,nom,'Texte',ic,desc,v=>fn(v.a),'Convertir');
+const W=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];
+const Ls=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
+const Nn=t=>{const a=(t.match(/-?\d+(?:[.,]\d+)?/g)||[]).map(x=>+x.replace(',','.'));if(!a.length)throw'Saisissez des nombres.';return a};
+const r2=x=>+x.toFixed(2),N=(i,l,d)=>[i,l,'n',d],gcd=(a,b)=>b?gcd(b,a%b):a;
+const sw=c=>`<span title="${c}" style="display:inline-block;width:64px;height:64px;border-radius:14px;margin:0 8px 8px 0;border:1px solid #8884;background:${c}"></span>`;
+const td=new Date().toISOString().slice(0,10),DD=s=>{const d=new Date(s+'T12:00');if(isNaN(d))throw'Choisissez une date.';return d},fd=d=>d.toLocaleDateString('fr-FR',{dateStyle:'full'});
+const hue=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),m=Math.max(r,g,b),d=m-Math.min(r,g,b);return d?Math.round(60*(m===r?((g-b)/d+6)%6:m===g?(b-r)/d+2:(r-g)/d+4)):0};
+const lum=h=>{const[r,g,b]=[1,3,5].map(i=>{const c=parseInt(h.slice(i,i+2),16)/255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+
+/* Texte */
+TX('camel','camelCase','🐫','Texte en camelCase.',a=>W(a).map((x,i)=>i?x[0].toUpperCase()+x.slice(1):x).join(''));
+TX('pascal','PascalCase','🏛️','Texte en PascalCase.',a=>W(a).map(x=>x[0].toUpperCase()+x.slice(1)).join(''));
+TX('snake','snake_case','🐍','Texte en snake_case.',a=>W(a).join('_'));
+TX('kebab','Slug d’URL (kebab-case)','🔖','Transforme un titre en slug propre.',a=>W(a).join('-'));
+TX('const','CONSTANT_CASE','🔡','Texte en MAJUSCULES_AVEC_TIRETS_BAS.',a=>W(a).join('_').toUpperCase());
+TX('tri','Tri alphabétique','🔤','Trie les lignes de A à Z.',a=>Ls(a).sort((x,y)=>x.localeCompare(y,'fr')).join('\n'));
+TX('dedup','Supprimer les doublons','🧹','Garde une seule occurrence de chaque ligne.',a=>[...new Set(Ls(a))].join('\n'));
+TX('melange','Mélanger les lignes','🔀','Ordre aléatoire des lignes.',a=>{const l=Ls(a);for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l.join('\n')});
+TX('numlig','Numéroter les lignes','🔢','Ajoute 1., 2., 3. devant chaque ligne.',a=>Ls(a).map((l,i)=>`${i+1}. ${l}`).join('\n'));
+TX('accents','Supprimer les accents','é','Remplace é, à, ç… par e, a, c.',a=>a.normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+TX('rot13','ROT13','🕵️','Chiffrement ROT13 (symétrique).',a=>a.replace(/[a-zA-Z]/g,c=>String.fromCharCode((c<='Z'?90:122)>=(c=c.charCodeAt(0)+13)?c:c-26)));
+TX('bin','Texte en binaire','💾','Chaque octet en 8 bits.',a=>[...new TextEncoder().encode(a)].map(b=>b.toString(2).padStart(8,0)).join(' '));
+TX('bin2','Binaire en texte','💾','Décode du binaire (octets séparés par des espaces).',a=>new TextDecoder().decode(Uint8Array.from(a.trim().split(/\s+/),b=>parseInt(b,2))));
+TX('hexen','Texte en hexadécimal','🧮','Octets UTF-8 en hexa.',a=>hex(new TextEncoder().encode(a)).replace(/../g,'$& ').trim());
+TX('hexde','Hexadécimal en texte','🧮','Décode de l’hexa en texte.',a=>new TextDecoder().decode(Uint8Array.from((a.match(/[0-9a-f]{2}/gi)||[]).map(h=>parseInt(h,16)))));
+TX('palin','Détecteur de palindrome','🪞','Se lit-il pareil dans les deux sens ?',a=>{const s=W(a).join('');return s&&s===[...s].reverse().join('')?'Oui, c’est un palindrome.':'Non, ce n’est pas un palindrome.'});
+TX('freq','Fréquence des mots','📊','Top 20 des mots les plus utilisés.',a=>{const m={};(a.toLowerCase().match(/[\p{L}’-]+/gu)||[]).forEach(w=>m[w]=(m[w]||0)+1);return Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,20).map(([w,n])=>`${w} : ${n}`).join('\n')||'Aucun mot.'});
+TX('extract','Extracteur d’e-mails et de liens','📥','Trouve les adresses e-mail et URL d’un texte.',a=>{const m=a.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+|https?:\/\/[^\s<>"]+/g);return m?[...new Set(m)].join('\n'):'Aucun résultat.'});
+TX('tweet','Compteur de post (280)','🐦','Caractères restants pour un post de 280.',a=>{const n=[...a].length;return `${n} / 280 — ${n<=280?'il reste '+(280-n):'dépassement de '+(n-280)}`});
+TX('hashtag','Générateur de hashtags','#️⃣','Transforme des mots en hashtags.',a=>W(a).map(x=>'#'+x).join(' '));
+TX('phrases','Majuscule en début de phrase','✍️','Corrige les majuscules après . ! ?',a=>a.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu,(m,p,c)=>p+c.toUpperCase()));
+Z('cesar','Chiffre de César','Texte','🏛️','Décale les lettres de N positions.',v=>{const n=((v.n|0)%26+26)%26;return v.a.replace(/[a-z]/gi,c=>{const b=c<'a'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+n)%26+b)})},'Chiffrer',[['a','Texte','ta'],N('n','Décalage (négatif pour déchiffrer)',3)]);
+Z('remplace','Rechercher et remplacer','Texte','🔁','Remplace toutes les occurrences d’un texte.',v=>{if(!v.s)throw'Indiquez le texte à chercher.';return v.a.split(v.s).join(v.r)},'Remplacer',[['a','Texte','ta'],['s','Chercher','t',''],['r','Remplacer par','t','']]);
+Z('diff','Comparateur de textes','Texte','⚖️','Lignes présentes dans un texte et pas dans l’autre.',v=>{const A=Ls(v.a),B=Ls(v.b);return [...A.filter(x=>!B.includes(x)).map(x=>'− '+x),...B.filter(x=>!A.includes(x)).map(x=>'+ '+x)].join('\n')||'Les deux textes ont les mêmes lignes.'},'Comparer',[['a','Texte A','ta'],['b','Texte B','ta']]);
+
+/* Conversion */
+const CV=(id,nom,ic,u)=>{const k=Object.keys(u);Z('cv_'+id,nom,'Conversion',ic,`${k.length} unités : ${k.slice(0,4).join(', ')}…`,v=>{num(v);return `${v.v} ${v.f} = ${+(v.v*u[v.f]/u[v.t]).toPrecision(10)} ${v.t}`},'Convertir',[N('v','Valeur',1),['f','De','s',k[0],k],['t','Vers','s',k[1],k]])};
+CV('lon','Longueurs','📐',{m:1,km:1e3,cm:.01,mm:.001,'µm':1e-6,mi:1609.344,yd:.9144,ft:.3048,in:.0254,'mille marin':1852});
+CV('sur','Surfaces','🗺️',{'m²':1,'km²':1e6,'cm²':1e-4,ha:1e4,are:100,'ft²':.09290304,acre:4046.8564224,'mi²':2589988.110336});
+CV('vol','Volumes','🧪',{L:1,mL:.001,cL:.01,'m³':1e3,'gal US':3.785411784,'gal UK':4.54609,'fl oz US':.0295735296,tasse:.25,'c. à soupe':.015,'c. à café':.005});
+CV('vit','Vitesses','🏎️',{'km/h':1,'m/s':3.6,mph:1.609344,nœud:1.852,mach:1225.044});
+CV('dur','Durées','⏱️',{s:1,ms:.001,min:60,h:3600,jour:86400,semaine:604800,mois:2629800,an:31557600});
+CV('sto','Stockage numérique','💽',{octet:1,Ko:1e3,Mo:1e6,Go:1e9,To:1e12,Kio:1024,Mio:1048576,Gio:1073741824,Tio:1099511627776,bit:.125});
+CV('nrj','Énergies','🔋',{J:1,kJ:1e3,cal:4.184,kcal:4184,Wh:3600,kWh:3.6e6,BTU:1055.056});
+CV('pre','Pressions','🌡️',{Pa:1,hPa:100,bar:1e5,atm:101325,psi:6894.757,mmHg:133.322});
+CV('pui','Puissances','🔌',{W:1,kW:1e3,MW:1e6,ch:735.49875,hp:745.69987});
+CV('ang','Angles','📐',{'degrés':1,radians:180/Math.PI,grades:.9,tours:360});
+Z('bases','Conversion de bases','Conversion','🔟','Binaire, octal, décimal, hexadécimal…',v=>{const n=parseInt(v.a.trim(),+v.f);if(isNaN(n))throw'Nombre invalide dans cette base.';return n.toString(+v.t).toUpperCase()},'Convertir',[['a','Nombre','t','255'],['f','Base de départ','s','10',['2','8','10','16','36']],['t','Base d’arrivée','s','16',['2','8','10','16','36']]]);
+Z('romain','Chiffres romains','Conversion','🏛️','Nombre ↔ chiffres romains (1 à 3999).',v=>{const t=v.a.trim().toUpperCase(),R=[['M',1000],['CM',900],['D',500],['CD',400],['C',100],['XC',90],['L',50],['XL',40],['X',10],['IX',9],['V',5],['IV',4],['I',1]];if(/^\d+$/.test(t)){let n=+t,o='';if(n<1||n>3999)throw'Entre 1 et 3999.';for(const[s,x]of R)while(n>=x){o+=s;n-=x}return o}if(!/^[MDCLXVI]+$/.test(t))throw'Saisissez un nombre ou des chiffres romains.';let r=0;for(let i=0;i<t.length;i++){const a=R.find(x=>x[0]===t[i])[1],b=(R.find(x=>x[0]===t[i+1])||[0,0])[1];r+=a<b?-a:a}return String(r)},'Convertir',[['a','Nombre ou chiffres romains','t','2026']]);
+Z('sci','Notation scientifique','Conversion','🔬','Écrit un nombre en notation scientifique.',v=>{num(v);return `${v.v.toExponential(6).replace(/\.?0+e/,'e')}\n${v.v.toLocaleString('fr-FR',{maximumFractionDigits:12})}`},'Convertir',[N('v','Nombre',123456.789)]);
+Z('fraction','Simplifier une fraction','Conversion','➗','Fraction réduite et valeur décimale.',v=>{num(v);if(!v.d)throw'Le dénominateur ne peut pas être nul.';const q=gcd(Math.abs(v.n),Math.abs(v.d));return `${v.n/q}/${v.d/q}\n= ${+(v.n/v.d).toFixed(8)}`},'Simplifier',[N('n','Numérateur',12),N('d','Dénominateur',18)]);
+
+/* Calcul */
+Z('stats','Statistiques d’une série','Calcul','📈','Moyenne, médiane, écart-type…',v=>{const a=Nn(v.a),n=a.length,s=a.reduce((x,y)=>x+y,0),m=s/n,o=[...a].sort((x,y)=>x-y),md=n%2?o[n>>1]:(o[n/2-1]+o[n/2])/2,sd=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/n);return `Valeurs : ${n}\nSomme : ${+s.toFixed(6)}\nMoyenne : ${+m.toFixed(6)}\nMédiane : ${md}\nMin : ${o[0]}\nMax : ${o[n-1]}\nÉcart-type : ${+sd.toFixed(6)}`},'Calculer',[['a','Nombres (un par ligne ou séparés par des espaces)','ta']]);
+Z('regle3','Règle de trois','Calcul','⚖️','Si A donne B, alors C donne ?',v=>{num(v);if(!v.a)throw'A ne peut pas être nul.';return String(+(v.b*v.c/v.a).toFixed(6))},'Calculer',[N('a','A',4),N('b','B',10),N('c','C',6)]);
+Z('pgcd','PGCD et PPCM','Calcul','🧩','Plus grand diviseur et plus petit multiple communs.',v=>{const a=Nn(v.a).map(x=>Math.round(x));return `PGCD : ${a.reduce(gcd)}\nPPCM : ${a.reduce((x,y)=>x*y/gcd(x,y))}`},'Calculer',[['a','Entiers (séparés par des espaces)','t','12 18 30']]);
+Z('premier','Nombres premiers','Calcul','🔍','Test de primalité et décomposition.',v=>{const n=Math.floor(v.n);if(!(n>=2&&n<=1e12))throw'Entrez un entier entre 2 et 10¹².';const f=[];let m=n;for(let d=2;d*d<=m;d++)while(m%d===0){f.push(d);m/=d}if(m>1)f.push(m);return `${n} ${f.length===1?'est premier.':'n’est pas premier.'}\nDécomposition : ${f.join(' × ')}`},'Analyser',[N('n','Entier',2027)]);
+Z('facto','Factorielle et combinaisons','Calcul','❗','n!, arrangements et combinaisons.',v=>{const n=v.n|0,k=v.k|0;if(n<0||n>500||k<0||k>n)throw'Conditions : 0 ≤ k ≤ n ≤ 500.';const f=x=>{let r=1n;for(let i=2n;i<=BigInt(x);i++)r*=i;return r};return `${n}! = ${f(n)}\nArrangements A(${n},${k}) = ${f(n)/f(n-k)}\nCombinaisons C(${n},${k}) = ${f(n)/(f(k)*f(n-k))}`},'Calculer',[N('n','n',10),N('k','k',3)]);
+Z('fibo','Suite de Fibonacci','Calcul','🐚','Les n premiers termes.',v=>{const n=Math.min(200,Math.max(1,v.n|0));let a=0n,b=1n;const o=[];for(let i=0;i<n;i++){o.push(a);[a,b]=[b,a+b]}return o.join(', ')},'Générer',[N('n','Nombre de termes (1 à 200)',20)]);
+Z('alea','Nombres aléatoires','Calcul','🎰','Entiers tirés dans un intervalle.',v=>{num(v);const lo=Math.ceil(v.a),hi=Math.floor(v.b),n=Math.min(1000,Math.max(1,v.c|0)),r=new Uint32Array(1);if(hi<lo)throw'Le maximum doit dépasser le minimum.';return Array.from({length:n},()=>{crypto.getRandomValues(r);return lo+r[0]%(hi-lo+1)}).join(', ')},'Tirer',[N('a','Minimum',1),N('b','Maximum',100),N('c','Quantité',5)]);
+Z('des','Lancer de dés','Calcul','🎲','Jusqu’à 20 dés, 2 à 100 faces.',v=>{const n=Math.min(20,Math.max(1,v.n|0)),f=Math.min(100,Math.max(2,v.f|0)),a=Array.from({length:n},()=>1+Math.random()*f|0);return `${a.join(' + ')} = ${a.reduce((x,y)=>x+y)}`},'Lancer',[N('n','Nombre de dés',2),N('f','Faces',6)]);
+Z('pile','Pile ou face','Calcul','🪙','Lance une pièce.',()=>Math.random()<.5?'Pile':'Face','Lancer',[]);
+T('z_pyth','Théorème de Pythagore','Calcul','📐','Hypoténuse ou côté manquant.',{fields:[N('a','Côté a',3),N('b','Côté b (ou hypoténuse)',4)],modes:[['Hypoténuse',v=>{num(v);return `c = ${+Math.hypot(v.a,v.b).toFixed(6)}`}],['Côté manquant',v=>{num(v);if(v.b<=v.a)throw'L’hypoténuse (b) doit dépasser a.';return `côté = ${+Math.sqrt(v.b**2-v.a**2).toFixed(6)}`}]]});
+Z('cercle','Cercle et sphère','Calcul','⭕','Aire, périmètre et volume depuis le rayon.',v=>{num(v);const r=v.r,f=x=>+x.toFixed(4);return `Périmètre : ${f(2*Math.PI*r)}\nAire : ${f(Math.PI*r*r)}\nSurface de sphère : ${f(4*Math.PI*r*r)}\nVolume de sphère : ${f(4/3*Math.PI*r**3)}`},'Calculer',[N('r','Rayon',5)]);
+Z('second','Équation du second degré','Calcul','🧠','Résout ax² + bx + c = 0.',v=>{num(v);const{a,b,c}=v;if(!a)throw'a doit être différent de 0.';const d=b*b-4*a*c;if(d<0)return `Δ = ${d} < 0 : pas de solution réelle.`;if(!d)return `Δ = 0 : x = ${-b/(2*a)}`;return `Δ = ${d}\nx₁ = ${+((-b-Math.sqrt(d))/(2*a)).toFixed(6)}\nx₂ = ${+((-b+Math.sqrt(d))/(2*a)).toFixed(6)}`},'Résoudre',[N('a','a',1),N('b','b',-3),N('c','c',2)]);
+Z('arrondi','Arrondi de nombre','Calcul','🎯','Arrondi, inférieur et supérieur.',v=>{num(v);const p=10**(v.d|0),x=v.v*p;return `Arrondi : ${Math.round(x)/p}\nInférieur : ${Math.floor(x)/p}\nSupérieur : ${Math.ceil(x)/p}`},'Arrondir',[N('v','Nombre',3.14159),N('d','Décimales',2)]);
+
+/* Finance */
+Z('remise','Remise et soldes','Finance','🏷️','Prix après réduction.',v=>{num(v);const r=v.p*v.r/100;return `Économie : ${eur(r)}\nPrix final : ${eur(v.p-r)}`},'Calculer',[N('p','Prix initial (€)',80),N('r','Réduction (%)',30)]);
+Z('pourboire','Pourboire et partage','Finance','🍽️','Addition avec pourboire, par personne.',v=>{num(v);const t=v.p*(1+v.t/100);return `Total : ${eur(t)}\nPar personne : ${eur(t/Math.max(1,v.n))}`},'Calculer',[N('p','Addition (€)',120),N('t','Pourboire (%)',10),N('n','Personnes',4)]);
+Z('pret','Prêt et mensualité','Finance','🏦','Mensualité et coût total des intérêts.',v=>{num(v);const i=v.t/1200,n=v.y*12,m=i?v.p*i/(1-(1+i)**-n):v.p/n;return `Mensualité : ${eur(m)}\nTotal remboursé : ${eur(m*n)}\nCoût des intérêts : ${eur(m*n-v.p)}`},'Calculer',[N('p','Capital emprunté (€)',200000),N('t','Taux annuel (%)',3.5),N('y','Durée (années)',20)]);
+Z('compose','Intérêts composés','Finance','📈','Capital final avec versements mensuels.',v=>{num(v);const i=v.t/1200,n=v.y*12,g=(1+i)**n,F=v.p*g+(i?v.m*(g-1)/i:v.m*n);return `Capital final : ${eur(F)}\nVersé : ${eur(v.p+v.m*n)}\nIntérêts : ${eur(F-v.p-v.m*n)}`},'Calculer',[N('p','Capital de départ (€)',1000),N('m','Versement mensuel (€)',100),N('t','Rendement annuel (%)',5),N('y','Durée (années)',10)]);
+Z('marge','Marge commerciale','Finance','💼','Marge, taux de marque et coefficient.',v=>{num(v);if(!v.a||!v.v)throw'Valeurs non nulles requises.';return `Marge : ${eur(v.v-v.a)}\nTaux de marge : ${r2((v.v-v.a)/v.a*100)} %\nTaux de marque : ${r2((v.v-v.a)/v.v*100)} %\nCoefficient : ${r2(v.v/v.a)}`},'Calculer',[N('a','Prix d’achat HT (€)',50),N('v','Prix de vente HT (€)',80)]);
+Z('kilo','Comparateur de prix au kilo','Finance','🛒','Quel produit est le moins cher ?',v=>{num(v);const a=v.p1/v.q1,b=v.p2/v.q2;return `A : ${eur(a)} / unité\nB : ${eur(b)} / unité\n${a===b?'Prix identique.':(a<b?'A':'B')+' est moins cher de '+r2(Math.abs(a-b)/Math.max(a,b)*100)+' %.'}`},'Comparer',[N('p1','Prix A (€)',3.2),N('q1','Quantité A (kg ou L)',1),N('p2','Prix B (€)',5.5),N('q2','Quantité B (kg ou L)',2)]);
+Z('salaire','Salaire horaire et mensuel','Finance','💶','À partir du taux horaire et des heures.',v=>{num(v);const m=v.h*v.w*52/12;return `Mensuel : ${eur(m)}\nAnnuel : ${eur(m*12)}`},'Calculer',[N('h','Taux horaire (€)',15),N('w','Heures par semaine',35)]);
+Z('cagr','Croissance annuelle moyenne (TCAC)','Finance','🚀','Croissance moyenne entre deux valeurs.',v=>{num(v);if(v.a<=0||v.b<=0||v.y<=0)throw'Valeurs positives requises.';return `${r2(((v.b/v.a)**(1/v.y)-1)*100)} % par an`},'Calculer',[N('a','Valeur initiale',1000),N('b','Valeur finale',1800),N('y','Années',5)]);
+Z('trajet','Coût d’un trajet','Finance','⛽','Carburant nécessaire et coût.',v=>{num(v);const l=v.k*v.c/100;return `Carburant : ${r2(l)} L\nCoût : ${eur(l*v.p)}`},'Calculer',[N('k','Distance (km)',350),N('c','Consommation (L/100 km)',6.5),N('p','Prix du litre (€)',1.85)]);
+
+/* Santé */
+Z('imc','Indice de masse corporelle','Santé','⚖️','IMC et catégorie OMS.',v=>{num(v);const i=v.w/(v.h/100)**2;return `IMC : ${r2(i)}\n${i<18.5?'Insuffisance pondérale':i<25?'Corpulence normale':i<30?'Surpoids':'Obésité'} (indication générale, non médicale)`},'Calculer',[N('w','Poids (kg)',70),N('h','Taille (cm)',175)]);
+Z('bmr','Besoins caloriques','Santé','🔥','Métabolisme de base et besoin quotidien estimé.',v=>{num(v);const b=10*v.w+6.25*v.h-5*v.a+(v.s==='Homme'?5:-161);return `Métabolisme de base : ${Math.round(b)} kcal\nSédentaire : ${Math.round(b*1.2)} kcal\nActif modéré : ${Math.round(b*1.55)} kcal\nTrès actif : ${Math.round(b*1.75)} kcal`},'Calculer',[['s','Sexe','s','Femme',['Femme','Homme']],N('a','Âge',30),N('w','Poids (kg)',65),N('h','Taille (cm)',168)]);
+Z('fcmax','Fréquence cardiaque maximale','Santé','❤️','Zones d’effort estimées.',v=>{num(v);const m=220-v.a,z=(x,y)=>`${Math.round(m*x)}–${Math.round(m*y)} bpm`;return `FC max : ${m} bpm\nEndurance : ${z(.6,.7)}\nTempo : ${z(.7,.8)}\nSeuil : ${z(.8,.9)}`},'Calculer',[N('a','Âge',30)]);
+Z('sommeil','Calculateur de sommeil','Santé','😴','Heures de coucher en cycles de 90 min.',v=>{const m=/^(\d{1,2}):(\d{2})$/.exec(v.a.trim());if(!m)throw'Format attendu : 07:00';const w=+m[1]*60+ +m[2];return [6,5,4].map(c=>{const t=((w-c*90-15)%1440+1440)%1440;return `${String(t/60|0).padStart(2,'0')}:${String(t%60).padStart(2,'0')} → ${c} cycles (${c*1.5} h)`}).join('\n')+'\n(15 min pour s’endormir incluses)'},'Calculer',[['a','Heure de réveil','t','07:00']]);
+Z('allure','Allure de course','Santé','🏃','Allure et vitesse moyenne.',v=>{num(v);if(!v.d||!v.m)throw'Valeurs non nulles requises.';const s=Math.round(v.m/v.d*60);return `Allure : ${s/60|0}:${String(s%60).padStart(2,'0')} min/km\nVitesse : ${r2(v.d/(v.m/60))} km/h`},'Calculer',[N('d','Distance (km)',10),N('m','Temps (minutes)',55)]);
+
+/* Date et heure */
+Z('adddays','Ajouter ou retirer des jours','Date','📆','Date future ou passée.',v=>{num(v);const d=DD(v.d);d.setDate(d.getDate()+v.n);return fd(d)},'Calculer',[['d','Date de départ','d',td],N('n','Jours (négatif pour reculer)',30)]);
+Z('semaine','Numéro de semaine','Date','🗓️','Semaine ISO, jour de l’année et jour de la semaine.',v=>{const d=DD(v.d),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return `${fd(d)}\nSemaine ISO : ${Math.ceil(((t-y0)/864e5+1)/7)}\nJour de l’année : ${Math.round((d-new Date(d.getFullYear(),0,0,12))/864e5)}`},'Calculer',[['d','Date','d',td]]);
+Z('ts','Timestamp Unix','Date','🕰️','Timestamp ↔ date lisible.',v=>{const t=v.a.trim();if(/^\d+$/.test(t)){const d=new Date(t.length>11?+t:t*1000);return `${d.toLocaleString('fr-FR')}\nUTC : ${d.toISOString()}`}const d=new Date(t);if(isNaN(d))throw'Saisissez un timestamp ou une date.';return `${Math.floor(d/1000)} (secondes)\n${+d} (millisecondes)`},'Convertir',[['a','Timestamp ou date','t',String(Math.floor(Date.now()/1000))]]);
+Z('countdown','Compte à rebours','Date','⏳','Temps restant avant une date.',v=>{const ms=DD(v.d)-new Date();if(ms<0)return `Cette date est passée depuis ${Math.floor(-ms/864e5)} jours.`;return `${Math.floor(ms/864e5)} jours · ${Math.floor(ms/36e5)} heures · ${Math.floor(ms/6e4)} minutes`},'Calculer',[['d','Date cible','d',`${new Date().getFullYear()+1}-01-01`]]);
+Z('zones','Heure dans le monde','Date','🌐','Heure actuelle dans les grandes villes.',()=>['Europe/Paris','Europe/London','America/New_York','America/Los_Angeles','America/Sao_Paulo','Africa/Casablanca','Asia/Dubai','Asia/Kolkata','Asia/Shanghai','Asia/Tokyo','Australia/Sydney'].map(z=>`${z.split('/')[1].replace('_',' ').padEnd(14)} ${new Date().toLocaleString('fr-FR',{timeZone:z,weekday:'short',hour:'2-digit',minute:'2-digit'})}`).join('\n'),'Afficher',[]);
+Z('durees','Additionneur de durées','Date','➕','Additionne des durées hh:mm (une par ligne).',v=>{let s=0;for(const l of Ls(v.a)){const m=/^(\d+):(\d{2})$/.exec(l);if(!m)throw`Format invalide : « ${l} » (attendu hh:mm)`;s+=+m[1]*60+ +m[2]}return `${s/60|0} h ${String(s%60).padStart(2,'0')} min (${r2(s/60)} h décimales)`},'Additionner',[['a','Durées','ta']]);
+Z('paques','Pâques et jours fériés mobiles','Date','🐣','Pâques, Ascension et Pentecôte d’une année.',v=>{num(v);const Y=v.y|0,a=Y%19,b=Y/100|0,c=Y%100,d=b/4|0,e=b%4,f=(b+8)/25|0,g=(b-f+1)/3|0,h=(19*a+b-d-g+15)%30,i=c/4|0,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,p=new Date(Y,((h+l-7*m+114)/31|0)-1,(h+l-7*m+114)%31+1,12),pl=n=>{const x=new Date(p);x.setDate(x.getDate()+n);return fd(x)};return `Pâques : ${fd(p)}\nLundi de Pâques : ${pl(1)}\nAscension : ${pl(39)}\nPentecôte : ${pl(49)}\nLundi de Pentecôte : ${pl(50)}`},'Calculer',[N('y','Année',new Date().getFullYear()+1)]);
+
+/* Développement */
+Z('json2csv','JSON en CSV','Développement','📤','Tableau d’objets JSON vers CSV.',v=>{const a=JSON.parse(v.a);if(!Array.isArray(a))throw'Il faut un tableau JSON : [ {…}, {…} ].';const k=[...new Set(a.flatMap(Object.keys))],q=x=>/[",;\n]/.test(x=String(x??''))?'"'+x.replace(/"/g,'""')+'"':x;return [k.map(q).join(','),...a.map(o=>k.map(c=>q(o[c])).join(','))].join('\n')},'Convertir',TA);
+Z('csv2json','CSV en JSON','Développement','📥','CSV (virgule ou point-virgule) vers JSON.',v=>{const l=Ls(v.a);if(l.length<2)throw'Il faut un en-tête et au moins une ligne.';const s=l[0].includes(';')?';':',',h=l[0].split(s).map(x=>x.trim());return JSON.stringify(l.slice(1).map(r=>Object.fromEntries(r.split(s).map((x,i)=>[h[i],x.trim()]))),null,2)},'Convertir',TA);
+T('z_jsonesc','Chaîne JSON échappée','Développement','🧱','Texte ↔ chaîne JSON échappée.',{fields:TA,modes:[['Échapper',v=>JSON.stringify(v.a)],['Déséchapper',v=>JSON.parse(v.a)]]});
+Z('urlparse','Analyseur d’URL','Développement','🧭','Découpe une URL en parties et paramètres.',v=>{let u;try{u=new URL(v.a.trim())}catch(e){throw'URL invalide (ex. https://exemple.fr/page?x=1).'}return `Protocole : ${u.protocol}\nHôte : ${u.hostname}\nPort : ${u.port||'par défaut'}\nChemin : ${u.pathname}\nAncre : ${u.hash||'–'}\nParamètres :\n${[...u.searchParams].map(([k,x])=>`  ${k} = ${x}`).join('\n')||'  –'}`},'Analyser',[['a','URL','t','https://exemple.fr/page?x=1&y=2#haut']]);
+Z('shadow','Générateur d’ombre CSS','Développement','🌑','box-shadow avec aperçu.',v=>{num(v);const o=Math.round(v.o/100*255).toString(16).padStart(2,'0'),s=`${v.x}px ${v.y}px ${v.b}px ${v.s}px ${v.c}${o}`;return{html:`<div style="width:110px;height:110px;margin:18px;border-radius:16px;background:#fff;box-shadow:${s}"></div>box-shadow: ${s};`}},'Générer',[N('x','Décalage X',0),N('y','Décalage Y',12),N('b','Flou',30),N('s','Étalement',-6),['c','Couleur','c','#ff7a1a'],N('o','Opacité (%)',40)]);
+Z('rem','Pixels et rem','Développement','📏','Conversion px ↔ rem.',v=>{num(v);return `${v.v} px = ${+(v.v/v.b).toFixed(4)} rem\n${v.v} rem = ${+(v.v*v.b).toFixed(2)} px`},'Convertir',[N('v','Valeur',24),N('b','Taille de base (px)',16)]);
+Z('meta','Générateur de balises meta','Développement','🏷️','Balises SEO et Open Graph.',v=>{const e=s=>s.replace(/"/g,'&quot;');return `<title>${e(v.t)}</title>\n<meta name="description" content="${e(v.d)}">\n<link rel="canonical" href="${e(v.u)}">\n<meta property="og:title" content="${e(v.t)}">\n<meta property="og:description" content="${e(v.d)}">\n<meta property="og:url" content="${e(v.u)}">\n<meta property="og:type" content="website">\n<meta name="twitter:card" content="summary_large_image">`},'Générer',[['t','Titre','t','Mon site'],['d','Description','t','Une description claire.'],['u','URL','t','https://exemple.fr/']]);
+Z('robots','Générateur de robots.txt','Développement','🤖','Fichier robots.txt prêt à l’emploi.',v=>`User-agent: *\n${Ls(v.a).map(p=>'Disallow: '+p).join('\n')||'Disallow:'}${v.s?'\n\nSitemap: '+v.s:''}`,'Générer',[['a','Chemins interdits (un par ligne)','ta'],['s','URL du sitemap','t','']]);
+
+/* Sécurité */
+Z('passphrase','Phrase de passe prononçable','Sécurité','🗝️','Groupes de syllabes faciles à retenir.',v=>Array.from({length:Math.min(8,Math.max(2,v.n|0))},()=>Array.from({length:3},()=>rnd(1,'bcdfgklmnprstvz')+rnd(1,'aeiou')).join('')).join('-'),'Générer',[N('n','Groupes (2 à 8)',4)]);
+Z('pin','Code PIN aléatoire','Sécurité','🔢','Code numérique aléatoire.',v=>rnd(Math.min(12,Math.max(3,v.n|0)),'0123456789'),'Générer',[N('n','Chiffres',6)]);
+Z('secours','Codes de secours','Sécurité','🛟','10 codes à usage unique.',()=>Array.from({length:10},()=>rnd(4,'ABCDEFGHJKLMNPQRSTUVWXYZ23456789')+'-'+rnd(4,'ABCDEFGHJKLMNPQRSTUVWXYZ23456789')).join('\n'),'Générer',[]);
+Z('sha1','Hash SHA-1','Sécurité','#️⃣','Empreinte SHA-1 (héritée, à éviter pour la sécurité).',hash('SHA-1'),'Hacher',TA);
+Z('sha384','Hash SHA-384','Sécurité','#️⃣','Empreinte SHA-384 calculée localement.',hash('SHA-384'),'Hacher',TA);
+Z('hmac','HMAC SHA-256','Sécurité','🔏','Signature d’un message avec une clé secrète.',async v=>{if(!v.a||!v.k)throw'Message et clé requis.';const K=await crypto.subtle.importKey('raw',new TextEncoder().encode(v.k),{name:'HMAC',hash:'SHA-256'},false,['sign']);return hex(await crypto.subtle.sign('HMAC',K,new TextEncoder().encode(v.a)))},'Signer',[['a','Message','ta'],['k','Clé secrète','t','']]);
+
+/* Image et couleurs */
+Z('rcolor','Couleurs aléatoires','Image','🎨','6 couleurs au hasard.',()=>{const c=Array.from({length:6},()=>'#'+rnd(6,'0123456789abcdef'));return{html:c.map(sw).join('')+'<br>'+c.join('  ')}},'Générer',[]);
+Z('palette','Palette harmonieuse','Image','🌈','Analogue, complémentaire et triade.',v=>{const h=hue(v.c);return{html:sw(v.c)+[h+30,h+180,h+120,h+240].map(x=>sw(`hsl(${(x+360)%360},70%,55%)`)).join('')+'<br>Base · analogue · complémentaire · triade'}},'Générer',[['c','Couleur de base','c','#ff7a1a']]);
+Z('contraste','Contraste WCAG','Image','👁️','Lisibilité texte / fond (AA et AAA).',v=>{const a=lum(v.a),b=lum(v.b),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);return{html:`<div style="padding:16px;border-radius:12px;background:${v.b};color:${v.a};font-size:18px;font-weight:600">Exemple de texte</div><br>Ratio : ${r2(r)}:1\nTexte normal : AA ${r>=4.5?'✅':'❌'} · AAA ${r>=7?'✅':'❌'}\nGrand texte : AA ${r>=3?'✅':'❌'}`}},'Vérifier',[['a','Couleur du texte','c','#ffffff'],['b','Couleur du fond','c','#ff7a1a']]);
+Z('nuancier','Nuancier clair → foncé','Image','🖍️','Teintes et ombres d’une couleur.',v=>({html:[...[15,30,45,60,75].map(p=>`color-mix(in srgb,${v.c} ${p}%,white)`),v.c,...[15,30,45].map(p=>`color-mix(in srgb,${v.c} ${100-p}%,black)`)].map(sw).join('')}),'Générer',[['c','Couleur','c','#ff7a1a']]);
+Z('svgph','Image de remplacement SVG','Image','🖼️','Placeholder aux dimensions voulues.',v=>{num(v);const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${v.w}" height="${v.h}" viewBox="0 0 ${v.w} ${v.h}"><rect width="100%" height="100%" fill="${v.c}"/><text x="50%" y="50%" fill="#fff" font-family="sans-serif" font-size="${Math.max(12,Math.min(v.w,v.h)/8)}" text-anchor="middle" dominant-baseline="middle">${v.w}×${v.h}</text></svg>`;return{html:`<img src="data:image/svg+xml;utf8,${encodeURIComponent(s)}" style="max-width:100%;padding:0;background:none"><br>${esc(s)}`}},'Générer',[N('w','Largeur',600),N('h','Hauteur',400),['c','Couleur','c','#ff7a1a']]);
+Z('ratio','Ratio d’aspect','Image','📺','Ratio et redimensionnement proportionnel.',v=>{num(v);const d=gcd(v.w|0,v.h|0);return `Ratio : ${v.w/d}:${v.h/d}\nLargeur ${v.n} → hauteur ${Math.round(v.n*v.h/v.w)}`},'Calculer',[N('w','Largeur',1920),N('h','Hauteur',1080),N('n','Nouvelle largeur',1280)]);
+Z('imgb64','Image en Base64','Image','🧬','Convertit une image en data URI.',async v=>{if(!v.a)throw'Choisissez une image.';return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(v.a)})},'Convertir',[['a','Image','f']]);
+Z('resize','Redimensionneur d’image','Image','📉','Redimensionne et compresse (JPEG) dans le navigateur.',async v=>{if(!v.a)throw'Choisissez une image.';const im=await createImageBitmap(v.a),w=v.w|0||800,h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);const u=c.toDataURL('image/jpeg',Math.min(1,v.q/100));return{html:`<img src="${u}" style="max-width:300px"><br>${w}×${h} px · <a href="${u}" download="image.jpg">Télécharger</a>`}},'Redimensionner',[['a','Image','f'],N('w','Largeur (px)',800),N('q','Qualité (1-100)',80)]);
+
+/* Internet et réseau */
+Z('wa','Lien WhatsApp','Internet','💬','Lien direct avec message prérempli.',v=>{const n=v.n.replace(/\D/g,'');if(n.length<8)throw'Numéro au format international (ex. 33612345678).';return `https://wa.me/${n}?text=${encodeURIComponent(v.m)}`},'Générer',[['n','Numéro (indicatif inclus)','t','33612345678'],['m','Message','t','Bonjour !']]);
+Z('mailto','Lien mailto','Internet','✉️','Lien e-mail avec objet et message.',v=>`mailto:${v.a}?subject=${encodeURIComponent(v.s)}&body=${encodeURIComponent(v.b)}`,'Générer',[['a','Destinataire','t','contact@exemple.fr'],['s','Objet','t','Bonjour'],['b','Message','t','']]);
+Z('utm','Générateur de liens UTM','Internet','📣','Ajoute les paramètres de campagne.',v=>{let u;try{u=new URL(v.u)}catch(e){throw'URL invalide.'}[['source','s'],['medium','m'],['campaign','c']].forEach(([k,i])=>v[i]&&u.searchParams.set('utm_'+k,v[i]));return u.href},'Générer',[['u','URL','t','https://exemple.fr'],['s','Source','t','newsletter'],['m','Support','t','email'],['c','Campagne','t','promo-hiver']]);
+Z('ipval','Validateur d’IP et d’e-mail','Internet','✅','Vérifie le format d’une IPv4, IPv6 ou d’un e-mail.',v=>{const t=v.a.trim();return /^(\d{1,3}\.){3}\d{1,3}$/.test(t)&&t.split('.').every(x=>x<=255)?'IPv4 valide.':/^[0-9a-f:]+$/i.test(t)&&t.includes(':')?'IPv6 plausible.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t)?'Format d’e-mail valide.':'Format non reconnu.'},'Vérifier',[['a','Adresse','t','192.168.1.1']]);
+Z('cidr','Calculateur de sous-réseau','Réseau','🕸️','Plage d’hôtes depuis une notation CIDR.',v=>{const[m,p]=v.a.trim().split('/'),o=m.split('.').map(Number),n=+p;if(o.length!==4||o.some(x=>!(x>=0&&x<=255))||!(n>=0&&n<=32))throw'Format attendu : 192.168.1.10/24';const ip=o.reduce((a,x)=>a*256+x,0),mk=n?(0xFFFFFFFF<<(32-n))>>>0:0,nw=(ip&mk)>>>0,bc=(nw|~mk)>>>0,s=x=>[24,16,8,0].map(b=>x>>>b&255).join('.');return `Réseau : ${s(nw)}/${n}\nMasque : ${s(mk)}\nBroadcast : ${s(bc)}\nPremière adresse : ${s(nw+1)}\nDernière adresse : ${s(bc-1)}\nHôtes : ${Math.max(0,2**(32-n)-2)}`},'Calculer',[['a','Adresse/préfixe','t','192.168.1.10/24']]);
+Z('ipint','IP ↔ entier','Réseau','🔁','Convertit une IPv4 en nombre et inversement.',v=>{const t=v.a.trim();if(/^\d+$/.test(t)){const n=+t;if(n>4294967295)throw'Trop grand pour une IPv4.';return [24,16,8,0].map(b=>n>>>b&255).join('.')}const o=t.split('.').map(Number);if(o.length!==4||o.some(x=>!(x>=0&&x<=255)))throw'IPv4 attendue : 192.168.1.1';return String(o.reduce((a,x)=>a*256+x,0))},'Convertir',[['a','IP ou entier','t','192.168.1.1']]);
+Z('dltime','Temps de téléchargement','Réseau','📥','Durée selon la taille et le débit.',v=>{num(v);if(v.d<=0)throw'Débit positif requis.';const s=v.t*8/v.d;return s<60?`${r2(s)} secondes`:`${s/60|0} min ${Math.round(s%60)} s`},'Calculer',[N('t','Taille du fichier (Mo)',700),N('d','Débit (Mb/s)',100)]);
+Z('mac','Adresse MAC aléatoire','Réseau','🪪','Adresse MAC localement administrée.',()=>{const b=crypto.getRandomValues(new Uint8Array(6));b[0]=b[0]&254|2;return [...b].map(x=>x.toString(16).padStart(2,'0')).join(':')},'Générer',[]);
+Z('ports','Ports réseau courants','Réseau','🚪','Cherchez un port ou un protocole.',v=>{const q=v.a.toLowerCase().trim(),l='20 FTP (données),21 FTP,22 SSH,23 Telnet,25 SMTP,53 DNS,80 HTTP,110 POP3,123 NTP,143 IMAP,443 HTTPS,465 SMTPS,587 SMTP (soumission),993 IMAPS,995 POP3S,3306 MySQL,3389 RDP,5432 PostgreSQL,6379 Redis,8080 HTTP alternatif,27017 MongoDB'.split(',').filter(x=>x.toLowerCase().includes(q));return l.join('\n')||'Aucun port trouvé.'},'Chercher',[['a','Port ou nom (vide = tout)','t','']]);
+
+/* Fun */
+Z('boule8','Boule magique','Fun','🎱','Posez une question, tirez une réponse.',()=>['Oui, sans hésiter.','Très probablement.','Les signes sont bons.','Redemandez plus tard.','Impossible de répondre maintenant.','Je n’y compterais pas.','Mes sources disent non.','Clairement non.'][Math.random()*8|0],'Secouer',[]);
+Z('ouinon','Oui ou non','Fun','🤷','Une décision à trancher ?',()=>Math.random()<.5?'Oui ✅':'Non ❌','Décider',[]);
+Z('ppc','Pierre, feuille, ciseaux','Fun','✂️','Jouez contre l’ordinateur.',v=>{const o=['Pierre','Feuille','Ciseaux'],a=o.indexOf(v.m),b=Math.random()*3|0;return `Vous : ${o[a]}\nOrdinateur : ${o[b]}\n${a===b?'Égalité.':(a-b+3)%3===1?'Vous gagnez 🎉':'L’ordinateur gagne 🤖'}`},'Jouer',[['m','Votre choix','s','Pierre',['Pierre','Feuille','Ciseaux']]]);
+Z('equipes','Générateur d’équipes','Fun','👥','Répartit une liste en équipes au hasard.',v=>{const l=Ls(v.a);if(l.length<2)throw'Saisissez au moins deux noms.';const k=Math.min(l.length,Math.max(2,v.n|0));for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return Array.from({length:k},(_,t)=>`Équipe ${t+1} : ${l.filter((_,i)=>i%k===t).join(', ')}`).join('\n')},'Répartir',[['a','Participants (un par ligne)','ta'],N('n','Nombre d’équipes',2)]);
+})();
+
+/* ===== TOOLIFY Studio — nouveaux outils pratiques ===== */
+X('markdown','Aperçu Markdown','Développement','✍️','Rédigez en Markdown et prévisualisez le rendu.',v=>{const s=esc(v.a);let h=s.replace(/^### (.+)$/gm,'<h3>$1</h3>').replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/^# (.+)$/gm,'<h1>$1</h1>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^&gt; (.+)$/gm,'<blockquote>$1</blockquote>').replace(/^- (.+)$/gm,'• $1').replace(/\n/g,'<br>');return{html:`<div style="line-height:1.8">${h}</div>`}},'Prévisualiser',TA);
+X('htmlbeauty','Nettoyeur HTML','Développement','🧹','Nettoie et indente le HTML sans exécuter son contenu.',v=>{const s=v.a.trim();if(!s)throw'Saisissez du HTML.';return s.replace(/>\s*</g,'>\n<').split('\n').map(x=>x.trim()).join('\n')},'Nettoyer',TA);
+X('cssvars','Générateur de variables CSS','Développement','🎛️','Créez un thème CSS à partir de couleurs.',v=>`:root {\n  --primary: ${v.a};\n  --secondary: ${v.b};\n  --surface: ${v.c};\n  --text: ${v.d};\n  --radius: ${v.r}px;\n  --space: ${v.s}px;\n}`, 'Générer',[['a','Couleur principale','c','#ff7a1a'],['b','Couleur secondaire','c','#fbbf24'],['c','Surface','c','#151515'],['d','Texte','c','#ffffff'],['r','Arrondi (px)','n',16],['s','Espacement (px)','n',12]]);
+X('jsonpath','Explorateur JSON','Développement','🧭','Explore un JSON avec un chemin de propriété simple.',v=>{const o=JSON.parse(v.a);const path=v.p.split('.').filter(Boolean);let x=o;for(const k of path){if(x==null||!(k in Object(x)))throw`Chemin introuvable : ${k}`;x=x[k]}return JSON.stringify(x,null,2)},'Explorer',[['a','JSON','ta'],['p','Chemin (ex. user.name)','t','']]);
+X('csvjson','CSV vers JSON','Développement','📊','Convertit un CSV simple en tableau JSON.',v=>{const rows=v.a.trim().split(/\r?\n/).map(x=>x.split(v.d));if(rows.length<2)throw'Ajoutez un en-tête et au moins une ligne.';const h=rows.shift();return JSON.stringify(rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??'']))),null,2)},'Convertir',[['a','CSV','ta'],['d','Séparateur','t',',']]);
+X('jsoncsv','JSON vers CSV','Développement','📑','Convertit un tableau JSON en CSV.',v=>{const a=JSON.parse(v.a);if(!Array.isArray(a)||!a.length||typeof a[0]!=='object')throw'Un tableau d’objets JSON est attendu.';const h=[...new Set(a.flatMap(x=>Object.keys(x)))],q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';return [h.map(q).join(','),...a.map(o=>h.map(k=>q(typeof o[k]==='object'?JSON.stringify(o[k]):o[k])).join(','))].join('\n')},'Convertir',TA);
+X('timestamp','Convertisseur timestamp','Date','⏱️','Convertit un timestamp Unix en date locale et inversement.',v=>{const n=Number(v.a);if(!Number.isFinite(n))throw'Entrez un timestamp Unix.';const d=new Date(Math.abs(n)<1e12?n*1000:n);if(isNaN(d))throw'Date invalide.';return `Date locale : ${d.toLocaleString('fr-FR')}\nISO 8601 : ${d.toISOString()}\nUnix (secondes) : ${Math.floor(d.getTime()/1000)}\nUnix (millisecondes) : ${d.getTime()}`},'Convertir',[['a','Timestamp (secondes ou millisecondes)','t','1767225600']]);
+X('joursouvres','Calculateur de jours ouvrés','Date','🗓️','Compte les jours ouvrés entre deux dates, hors week-ends.',v=>{if(!v.a||!v.b)throw'Choisissez les deux dates.';let a=new Date(v.a+'T12:00:00'),b=new Date(v.b+'T12:00:00');if(a>b)[a,b]=[b,a];let n=0;for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))if(d.getDay()!==0&&d.getDay()!==6)n++;return `${n} jour(s) ouvré(s)\nPériode : ${a.toLocaleDateString('fr-FR')} → ${b.toLocaleDateString('fr-FR')}`},'Calculer',[['a','Début','d'],['b','Fin','d']]);
+X('echeance','Calculateur de délai','Date','⌛','Ajoute ou retire des jours à une date.',v=>{if(!v.a)throw'Choisissez une date.';const d=new Date(v.a+'T12:00:00');d.setDate(d.getDate()+Number(v.n));return d.toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})},'Calculer',[['a','Date de départ','d'],['n','Jours à ajouter (négatif pour retirer)','n',30]]);
+X('salaire','Convertisseur salaire brut / net','Finance','💶','Estimation indicative pour salarié du privé en France.',v=>{const n=Number(v.a);if(!Number.isFinite(n)||n<0)throw'Montant invalide.';const r=v.m==='Brut vers net'?n*.78:n/.78;return `${v.m} : ${n.toFixed(2)} €\nEstimation ${v.m==='Brut vers net'?'net':'brut'} : ${r.toFixed(2)} €\n\nEstimation simplifiée (coefficient 78 %), hors statut et particularités.`},'Estimer',[['a','Montant mensuel (€)','n',2500],['m','Conversion','s','Brut vers net',['Brut vers net','Net vers brut']]]);
+X('epargne','Objectif d’épargne','Finance','🏦','Calcule le temps nécessaire pour atteindre un objectif.',v=>{const [g,m]=[+v.g,+v.m];if(g<0||m<=0)throw'Valeurs positives requises.';const n=Math.ceil(g/m);return `Objectif : ${eur(g)}\nÉpargne mensuelle : ${eur(m)}\nDurée : ${n} mois (${(n/12).toFixed(1)} ans)\nDernier versement : ${eur(g-(n-1)*m)}`},'Calculer',[['g','Objectif (€)','n',10000],['m','Épargne par mois (€)','n',250]]);
+X('tauxhoraire','Salaire horaire','Finance','🕒','Estime le taux horaire à partir du salaire et des heures.',v=>{num(v);if(v.h<=0)throw'Nombre d’heures invalide.';return `${eur(v.s/(v.h*4.333))} / heure\nBase : ${eur(v.s)} par mois · ${v.h} h par semaine`},'Calculer',[['s','Salaire mensuel (€)','n',2000],['h','Heures par semaine','n',35]]);
+X('pourboire2','Partage d’addition','Finance','🍽️','Répartit une addition et un pourboire entre convives.',v=>{num(v);if(v.n<1)throw'Nombre de personnes invalide.';const t=v.a*(1+v.p/100);return `Addition : ${eur(v.a)}\nPourboire : ${eur(v.a*v.p/100)}\nTotal : ${eur(t)}\nPar personne : ${eur(t/v.n)}`},'Partager',[['a','Addition (€)','n',86],['n','Personnes','n',4],['p','Pourboire (%)','n',10]]);
+X('bmi2','Indice de masse corporelle','Santé','⚖️','Calcul indicatif de l’IMC adulte, sans valeur diagnostique.',v=>{num(v);if(v.h<=0||v.w<=0)throw'Taille et poids doivent être positifs.';const x=v.w/(v.h/100)**2;return `IMC : ${x.toFixed(1)}\nRepère adulte : ${x<18.5?'inférieur à 18,5':x<25?'18,5 à 24,9':x<30?'25 à 29,9':'30 ou plus'}\n\nL’IMC est un indicateur général et ne constitue pas un diagnostic médical.`},'Calculer',[['w','Poids (kg)','n',70],['h','Taille (cm)','n',175]]);
+X('pace','Allure de course','Santé','🏃','Calcule votre allure moyenne et votre vitesse.',v=>{num(v);if(v.k<=0||v.m<=0)throw'Distance et durée doivent être positives.';const sec=v.m*60/v.k;return `Allure : ${Math.floor(sec/60)} min ${Math.round(sec%60)} s / km\nVitesse : ${(v.k/(v.m/60)).toFixed(2)} km/h\nDistance : ${v.k} km · Durée : ${v.m} min`},'Calculer',[['k','Distance (km)','n',5],['m','Durée (minutes)','n',28]]);
+X('pomodoro','Planificateur Pomodoro','Productivité','🍅','Génère un plan de sessions de concentration et de pauses.',v=>{const n=Math.min(12,Math.max(1,v.n|0)),a=[];for(let i=1;i<=n;i++){a.push(`Session ${i} : ${v.f} min de concentration`);if(i<n)a.push(`Pause : ${i%4===0?v.l:v.b} min`)}return a.join('\n')},'Créer le plan',[['n','Nombre de sessions','n',4],['f','Concentration (min)','n',25],['b','Pause courte (min)','n',5],['l','Pause longue (min)','n',15]]);
+X('meeting','Convertisseur fuseaux horaires','Date','🌐','Affiche une date dans un fuseau horaire IANA.',v=>{const d=new Date(v.a);if(isNaN(d))throw'Date et heure invalides.';try{return `${d.toLocaleString('fr-FR',{timeZone:v.z,dateStyle:'full',timeStyle:'long'})}\nFuseau : ${v.z}\nUTC : ${d.toISOString()}`}catch(e){throw'Fuseau horaire inconnu.'}},'Convertir',[['a','Date et heure (ISO ou locale)','t','2026-12-20T14:00:00'],['z','Fuseau IANA','t','Asia/Tokyo']]);
+X('checklist','Générateur de checklist','Productivité','☑️','Transforme une liste de tâches en checklist Markdown.',v=>v.a.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>`- [ ] ${x}`).join('\n')||'Ajoutez des tâches.', 'Générer',TA);
+X('randomname','Générateur de nom de projet','Fun','🚀','Idées de noms courts pour un projet.',()=>{const a='Nova Pixel Orbit Echo Flux Spark Velvet Lunar Nimbus'.split(' '),b='Studio Lab Forge Works Hub Engine'.split(' ');return Array.from({length:12},()=>a[Math.random()*a.length|0]+b[Math.random()*b.length|0]).join('\n')},'Générer',[]);
+X('decision','Aide à la décision','Fun','🧠','Compare des options avec un tirage aléatoire neutre.',v=>{const a=v.a.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(a.length<2)throw'Entrez au moins deux options.';return `Option tirée : ${a[Math.random()*a.length|0]}\n\nOptions prises en compte : ${a.length}\nAstuce : utilisez ce résultat comme point de départ, pas comme décision automatique.`},'Décider',[['a','Options (une par ligne)','ta']]);
+
+TOOLS.forEach(t=>{t.n=t.id.startsWith('z_');t.fields=t.fields||TA});
+
+/* Tableau de bord : toutes les données viennent de localStorage (aucune donnée fictive). */
+const fav=()=>S.get('tl-fav',[]),hist=()=>S.get('tl-hist',[]),use=()=>S.get('tl-use',{});
+const byId=id=>TOOLS.find(t=>t.id===id);
+
+function card(t){
+  const f=fav().includes(t.id),u=use()[t.id]||0;
+  return `<div class="card" tabindex="0" role="button" data-id="${t.id}" aria-label="Ouvrir ${esc(t.nom)}">
+    <div class="ct"><span class="ic">${t.ic}</span>${t.n?'<span class="tag nw">Nouveau</span>':''}<span class="tag">${t.cat}</span><button class="star${f?' on':''}" data-star="${t.id}" aria-pressed="${f}" aria-label="${f?'Retirer des favoris':'Ajouter aux favoris'}">${f?'★':'☆'}</button></div>
+    <h3>${esc(t.nom)}</h3><p>${esc(t.desc)}</p>
+    <div class="ft"><span class="op">Ouvrir l’outil <i>→</i></span>${u?`<small>${u} utilisation${u>1?'s':''}</small>`:''}</div></div>`;
+}
+
+const sec=(title,body,extra='')=>`<section><div class="sh"><h2>${title}</h2>${extra}</div>${body}</section>`;
+const gridOf=a=>`<div class="grid">${a.map(card).join('')}</div>`;
+const none=m=>`<div class="grid"><p class="empty">${m}</p></div>`;
+
+function dash(){
+  const u=use(),f=fav().map(byId).filter(Boolean),h=hist(),tot=Object.values(u).reduce((a,b)=>a+b,0);
+  $('#hp').textContent=`${TOOLS.length} outils gratuits, rapides et sans inscription. Vos textes et fichiers restent dans votre navigateur ; seuls le test de connexion, l’IP et le QR Code contactent un service externe.`;
+  $('#stats').innerHTML=[[TOOLS.length,'Outils disponibles'],[Object.keys(u).length,'Outils utilisés'],[f.length,'Outils favoris'],[tot,'Utilisations au total']]
+    .map(([n,l])=>`<div class="st"><b>${n}</b><span>${l}</span></div>`).join('');
+  const pop=TOOLS.filter(t=>u[t.id]).sort((a,b)=>u[b.id]-u[a.id]).slice(0,4);
+  const rec=h.slice(0,6).map(x=>`<button class="hi" data-id="${x.id}">${x.ic} ${esc(x.nom)}<small>${new Date(x.t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}</small></button>`).join('');
+  $('#dash').innerHTML=
+    sec('🔥 Outils populaires',pop.length?gridOf(pop):none('Ouvrez des outils : le classement se construit avec vos utilisations.'))
+   +sec('⭐ Mes favoris',f.length?gridOf(f):none('Aucun favori. Cliquez sur ☆ sur un outil pour l’ajouter ici.'))
+   +sec('🕒 Récemment utilisés',h.length?`<div class="hist">${rec}</div>`:none('Aucun outil utilisé pour le moment.'),h.length?'<button class="link" data-act="clr">Effacer l’historique</button>':'')
+   +sec('✨ Nouveautés',gridOf(TOOLS.filter(t=>t.n).slice(-8).reverse()));
+}
+
+const CATS=['Tous','Texte','Conversion','Calcul','Finance','Santé','Date','Développement','Sécurité','Image','Internet','Réseau','Productivité','Fun'];
+let cat='Tous',CT=null,tm;
+
+/* ---------- Notifications ---------- */
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('show'),2200)}
+
+/* ---------- Thème ---------- */
+function paintTheme(){$('#tb').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}
+$('#tb').onclick=()=>{
+  const d=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=d;
+  try{localStorage.setItem('tl-theme',d)}catch(e){}
+  paintTheme();
+};
+
+/* ---------- Grille, recherche, catégories ---------- */
+let onlyFav=false,sortMode='default',compactMode=false;
+function grid(){
+  const q=$('#q').value.toLowerCase().trim(),u=use();
+  let l=TOOLS.filter(t=>(cat==='Tous'||t.cat===cat)&&(!onlyFav||fav().includes(t.id))&&(t.nom+' '+t.desc+' '+t.cat).toLowerCase().includes(q));
+  if(sortMode==='az')l.sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
+  if(sortMode==='za')l.sort((a,b)=>b.nom.localeCompare(a.nom,'fr'));
+  if(sortMode==='used')l.sort((a,b)=>(u[b.id]||0)-(u[a.id]||0)||a.nom.localeCompare(b.nom,'fr'));
+  if(sortMode==='new')l.sort((a,b)=>Number(!!b.n)-Number(!!a.n)||a.nom.localeCompare(b.nom,'fr'));
+  $('#grid').classList.toggle('compact',compactMode);
+  $('#tool-count').textContent=`${l.length} outil${l.length>1?'s':''} affiché${l.length>1?'s':''} · ${TOOLS.length} au total`;
+  $('#grid').innerHTML=l.length?l.map(card).join(''):`<p class="empty">Aucun outil ne correspond à « ${esc(q)} ».</p>`;
+  $('#dash').hidden=!!q;
+}
+function cats(){
+  $('#cats').innerHTML=CATS.map(c=>`<button class="cat${c===cat?' on':''}" data-cat="${c}">${c} (${c==='Tous'?TOOLS.length:TOOLS.filter(t=>t.cat===c).length})</button>`).join('');
+}
+function refresh(){dash();grid();cats();window.landing&&landing()}
+$('#q').oninput=grid;
+
+/* ---------- Modale d'outil ---------- */
+function build(t){
+  CT=t;
+  if(t.ui){$('#mb').innerHTML=t.ui;t.init&&t.init();return}
+  const F=t.fields,id=([i])=>'f_'+i;
+  $('#mb').innerHTML=F.map(f=>{
+    const [i,l,k,d]=f;
+    if(k==='ta')return `<div class="fd"><label for="f_${i}">${l}</label><textarea id="f_${i}" placeholder="Saisissez ou collez votre texte…"></textarea></div>`;
+    if(k==='k')return `<div class="fd"><label class="ck"><input type="checkbox" id="f_${i}" checked> ${l}</label></div>`;
+    if(k==='s')return `<div class="fd"><label for="f_${i}">${l}</label><select id="f_${i}">${f[4].map(o=>`<option${o===d?' selected':''}>${o}</option>`).join('')}</select></div>`;
+    const ty={n:'number',d:'date',c:'color',t:'text',f:'file'}[k]||'text';
+    return `<div class="fd"><label for="f_${i}">${l}</label><input id="f_${i}" type="${ty}" value="${d??''}"></div>`;
+  }).join('')
+  +`<div class="acts">${t.modes.map((m,i)=>`<button class="btn${i?' g':''}" data-mode="${i}">${m[0]}</button>`).join('')}
+    <button class="btn g" data-act="copy">Copier</button><button class="btn g" data-act="dl">Télécharger</button><button class="btn g" data-act="reset">Réinitialiser</button></div>
+    <div class="out" id="o" aria-live="polite">Résultat…</div>`;
+  if(t.live)run(0);
+}
+function vals(){
+  const v={};
+  CT.fields.forEach(([i,,k])=>{const e=$('#f_'+i);v[i]=k==='f'?e.files[0]:k==='k'?e.checked:k==='n'?parseFloat(e.value):e.value});
+  return v;
+}
+async function run(i){
+  const o=$('#o');o.classList.remove('err');
+  try{
+    const r=await CT.modes[i][1](vals());
+    if(r&&r.html)o.innerHTML=r.html;else o.textContent=r;
+  }catch(e){o.classList.add('err');o.textContent='Erreur : '+(e&&e.message||e)}
+}
+function openTool(id){
+  const t=byId(id);if(!t)return;
+  const u=use();u[id]=(u[id]||0)+1;S.set('tl-use',u);{const k=new Date().toISOString().slice(0,10),dy=S.get('tl-days',{});dy[k]=(dy[k]||0)+1;S.set('tl-days',dy)}
+  S.set('tl-hist',[{id,ic:t.ic,nom:t.nom,t:Date.now()},...hist().filter(x=>x.id!==id)].slice(0,20));
+  $('#mt').textContent=t.ic+' '+t.nom;
+  build(t);
+  $('#modal').classList.add('open');try{history.replaceState(null,'','#'+id)}catch(e){}
+  document.body.style.overflow='hidden';
+  refresh();
+  const f=$('#mb textarea,#mb input');if(f)f.focus();
+}
+function closeModal(){$('#modal').classList.remove('open');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}document.body.style.overflow='';CT=null}
+$('#mc').onclick=closeModal;
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+
+/* ---------- Actions (copie, téléchargement, réinitialisation) ---------- */
+function outText(){const o=$('#o');return o.classList.contains('err')||o.textContent==='Résultat…'?'':o.innerText}
+async function copy(){
+  const t=outText();if(!t)return toast('Rien à copier');
+  try{await navigator.clipboard.writeText(t);toast('Copié dans le presse-papiers')}catch(e){toast('Copie impossible sur ce navigateur')}
+}
+function download(){
+  const t=outText();if(!t)return toast('Rien à télécharger');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));
+  a.download=CT.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+}
+
+/* ---------- Événements globaux ---------- */
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-star]');
+  if(s){e.stopPropagation();const id=s.dataset.star,f=fav(),i=f.indexOf(id);i<0?f.push(id):f.splice(i,1);S.set('tl-fav',f);refresh();toast(i<0?'Ajouté aux favoris':'Retiré des favoris');return}
+  const m=e.target.closest('[data-mode]');if(m)return run(+m.dataset.mode);
+  const a=e.target.closest('[data-act]');
+  if(a){const k=a.dataset.act;
+    if(k==='copy')copy();else if(k==='dl')download();else if(k==='reset')build(CT);
+    else if(k==='clr'){S.set('tl-hist',[]);refresh();toast('Historique effacé')}
+    return}
+  const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;cats();grid();return}
+  const d=e.target.closest('[data-id]');if(d)openTool(d.dataset.id);
+});
+document.addEventListener('input',e=>{if(CT&&CT.live&&e.target.closest('#mb'))run(0)});
+document.addEventListener('keydown',e=>{
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(e.key==='Escape'&&CT)closeModal();
+  else if(e.key==='/'&&!typing&&!CT){e.preventDefault();$('#q').focus()}
+  else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&CT)run(0);
+  else if(e.key==='Enter'&&document.activeElement.classList.contains('card'))openTool(document.activeElement.dataset.id);
+});
+
+$('#lg').onclick=e=>{e.preventDefault();$('#q').value='';cat='Tous';refresh();window.scrollTo({top:0,behavior:'smooth'})};
+/* Effet de halo qui suit la souris + raccourci Ctrl/⌘ K */
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(CT)closeModal();$('#q').focus();$('#q').select()}});
+if(/Mac|iPhone|iPad/.test(navigator.platform))$('.search kbd').textContent='⌘ K';
+(()=>{
+let rg=7,tab='app';
+const ACC=[['#ff7a1a','#fbbf24','255,122,26'],['#a855f7','#22d3ee','168,85,247'],['#22c55e','#a3e635','34,197,94'],['#3b82f6','#06b6d4','59,130,246'],['#ef4444','#f97316','239,68,68'],['#ec4899','#f59e0b','236,72,153']];
+const accent=i=>{const a=ACC[i]||ACC[0],r=document.documentElement.style;r.setProperty('--or',a[0]);r.setProperty('--ac',a[0]);r.setProperty('--am',a[1]);r.setProperty('--rgb',a[2]);S.set('tl-acc',i)};
+const keys=()=>Object.keys(localStorage).filter(k=>k.startsWith('tl-'));
+function landing(){
+  const u=use(),dy=S.get('tl-days',{}),nm=S.get('tl-name',''),ac=S.get('tl-acc',0);
+  $('#bd').textContent=nm?`Bonjour ${nm} · tes données restent sur cet appareil`:'Gratuit · sans compte · données gardées dans ton navigateur';
+  if(nm&&!$('#cn').value)$('#cn').value=nm;
+  $('#ft').innerHTML=[['app','Apparence','Couleur d’accent et thème'],['stats','Statistiques','Ton usage sur 7 ou 14 jours'],['data','Données','Sauvegarde, import et réinitialisation']].map(([k,t,d])=>`<button class="ftab${k===tab?' on':''}" data-tab="${k}"><b>${t}</b><span>${d}</span></button>`).join('');
+  let h;
+  if(tab==='app')h=`<h3>Apparence</h3><p class="sub">Choisis la couleur de TOOLIFY : elle s’applique partout, tout de suite.</p><div class="sws">${ACC.map((a,i)=>`<button class="swb${i===ac?' on':''}" data-acc="${i}" aria-label="Couleur ${i+1}" style="background:linear-gradient(135deg,${a[0]},${a[1]})"></button>`).join('')}</div><button class="btn g" data-x="theme">Basculer clair / sombre</button>`;
+  else if(tab==='stats'){
+    const d=Array.from({length:rg},(_,i)=>{const t=new Date(Date.now()-(rg-1-i)*864e5).toISOString().slice(0,10);return[t,dy[t]||0]}),mx=Math.max(1,...d.map(x=>x[1])),tot=d.reduce((a,x)=>a+x[1],0),top=Object.entries(u).sort((a,b)=>b[1]-a[1])[0];
+    h=`<div class="acts"><button class="btn${rg===7?'':' g'}" data-rg="7">7 jours</button><button class="btn${rg===14?'':' g'}" data-rg="14">14 jours</button></div><div class="bars">${d.map(([t,c])=>`<div title="${t} : ${c}"><i style="height:${c/mx*100}%"></i>${t.slice(8)}</div>`).join('')}</div><p class="sub">${tot} ouverture${tot>1?'s':''} d’outils sur ${rg} jours${top&&byId(top[0])?` · outil le plus utilisé : ${esc(byId(top[0]).nom)}`:''}.</p>`}
+  else h=`<h3>Tes données</h3><p class="sub">Favoris, historique, statistiques et pseudo sont stockés dans ce navigateur. Exporte-les pour les retrouver sur un autre appareil.</p><div class="acts" style="margin-top:18px"><button class="btn" data-x="exp">Exporter</button><button class="btn g" data-x="imp">Importer</button><button class="btn g" data-x="rst">Tout effacer</button></div>`;
+  $('#pn').innerHTML=h;
+  const rk=TOOLS.filter(t=>u[t.id]).sort((a,b)=>u[b.id]-u[a.id]).slice(0,10);
+  $('#rk').innerHTML=rk.length?`<table class="tb"><tr><th>#</th><th>Outil</th><th>Catégorie</th><th>Utilisations</th></tr>${rk.map((t,i)=>`<tr data-id="${t.id}"><td>${i+1}</td><td>${t.ic} ${esc(t.nom)}</td><td>${t.cat}</td><td>${u[t.id]}</td></tr>`).join('')}</table>`:'<p class="empty">Ouvre quelques outils : ton classement apparaît ici.</p>';
+  $('#cp').innerHTML=`<div class="cwrap"><table class="tb"><tr><th>Fonctionnalité</th><th>TOOLIFY</th><th>Beaucoup de sites d’outils</th></tr>${['Aucune inscription','Aucune publicité','Textes et fichiers traités dans ton navigateur','Favoris et historique sur ton appareil',`${TOOLS.length} outils au même endroit`].map((r,i)=>`<tr><td>${r}</td><td><span class="ok">✓</span></td><td>${i===4?'Un outil par site':'Souvent non'}</td></tr>`).join('')}</table></div>`;
+  $('#fq').innerHTML=[['TOOLIFY est-il vraiment gratuit ?','Oui. Aucun compte, aucun abonnement, aucune publicité.'],['Mes textes et fichiers sont-ils envoyés quelque part ?','Non, les outils s’exécutent dans ton navigateur. Seuls le test de connexion, « Mon IP » et le QR Code contactent un service externe, et c’est indiqué sur leur fiche.'],['À quoi sert le pseudo ?','Il personnalise l’accueil. Il est enregistré uniquement dans ce navigateur : il n’existe pas de compte en ligne.'],['Comment retrouver mes favoris sur un autre appareil ?','Exporte une sauvegarde depuis « Données », puis importe-la sur l’autre appareil.'],['Quels raccourcis clavier existent ?','Ctrl/⌘ K ou / pour chercher, Échap pour fermer un outil, Ctrl/⌘ Entrée pour l’exécuter.'],['Comment partager un outil ?','Ouvre-le : l’adresse de la page se termine par #nom-de-l-outil. Copie-la pour ouvrir directement cet outil.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+window.landing=landing;
+function claim(){const v=$('#cn').value.trim().toLowerCase();if(!/^[a-z0-9_-]{3,20}$/.test(v))return toast('Pseudo : 3 à 20 caractères (a-z, 0-9, - et _)');S.set('tl-name',v);toast(`Espace « ${v} » créé sur cet appareil`);landing()}
+document.addEventListener('click',e=>{
+  const g=s=>e.target.closest(s);let x;
+  if(x=g('[data-acc]'))return accent(+x.dataset.acc),landing();
+  if(x=g('[data-tab]'))return tab=x.dataset.tab,landing();
+  if(x=g('[data-rg]'))return rg=+x.dataset.rg,landing();
+  if(g('[data-rnd]'))return openTool(TOOLS[Math.random()*TOOLS.length|0].id);
+  if(g('#cb'))return claim();
+  if(x=g('[data-x]')){const k=x.dataset.x;
+    if(k==='theme')$('#tb').click();
+    else if(k==='imp')$('#imp').click();
+    else if(k==='exp'){const o={};keys().forEach(k=>o[k]=localStorage.getItem(k));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download='toolify-sauvegarde.json';a.click();toast('Sauvegarde téléchargée')}
+    else if(k==='rst'&&confirm('Effacer favoris, historique, statistiques et pseudo de ce navigateur ?')){keys().forEach(k=>localStorage.removeItem(k));location.reload()}}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cn')claim()});
+$('#imp').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());let n=0;for(const[k,v]of Object.entries(o))if(k.startsWith('tl-')&&typeof v==='string'){localStorage.setItem(k,v);n++}if(!n)throw 0;location.reload()}catch(x){toast('Fichier de sauvegarde invalide')}};
+accent(S.get('tl-acc',0));
+})();
+
+/* ===== Expérience TOOLIFY Ultimate ===== */
+(()=>{
+ const $id=id=>document.getElementById(id);
+ const palette=$id('command-palette'),search=$id('cp-search'),results=$id('cp-results');
+ let active=0,items=[];
+ function renderCommands(q=''){
+   const s=q.toLowerCase().trim();
+   items=TOOLS.filter(t=>(t.nom+' '+t.cat+' '+t.desc).toLowerCase().includes(s)).slice(0,12)
+     .map(t=>({label:t.nom,sub:t.cat+' · '+t.desc,icon:t.ic,run:()=>openTool(t.id)}));
+   items.push({label:'Basculer le thème',sub:'Apparence · clair / sombre',icon:'◐',run:()=>$('#tb').click()});
+   items.push({label:'Afficher les favoris',sub:'Filtrer la bibliothèque',icon:'☆',run:()=>{$('#fav-filter').click();$('#outils').scrollIntoView({behavior:'smooth'})}});
+   items.push({label:'Outil au hasard',sub:'Découvrir une fonction',icon:'🎲',run:()=>openTool(TOOLS[Math.random()*TOOLS.length|0].id)});
+   items.push({label:'Retour en haut',sub:'Navigation',icon:'↑',run:()=>window.scrollTo({top:0,behavior:'smooth'})});
+   active=0;
+   results.innerHTML=items.map((x,i)=>`<button class="cp-item${i===0?' active':''}" data-cp="${i}"><span class="cp-ic">${x.icon}</span><span><b>${esc(x.label)}</b><small>${esc(x.sub)}</small></span></button>`).join('');
+ }
+ function openPalette(){renderCommands();palette.classList.add('open');search.value='';search.focus()}
+ function closePalette(){palette.classList.remove('open')}
+ function selectCommand(i){const x=items[i];if(x){closePalette();x.run()}}
+ $id('palette-open').onclick=openPalette;$id('cp-close').onclick=closePalette;
+ palette.addEventListener('click',e=>{if(e.target===palette)closePalette();const b=e.target.closest('[data-cp]');if(b)selectCommand(+b.dataset.cp)});
+ search.addEventListener('input',()=>renderCommands(search.value));
+ search.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;results.querySelectorAll('.cp-item').forEach((x,i)=>x.classList.toggle('active',i===active));results.querySelectorAll('.cp-item')[active]?.scrollIntoView({block:'nearest'})}if(e.key==='Enter'){e.preventDefault();selectCommand(active)}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePalette();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p'){e.preventDefault();openPalette()}});
+ $id('fav-filter').onclick=()=>{onlyFav=!onlyFav;$id('fav-filter').classList.toggle('on',onlyFav);$id('fav-filter').textContent=onlyFav?'★ Favoris affichés':'☆ Favoris uniquement';grid()};
+ $id('sort-tools').onchange=e=>{sortMode=e.target.value;grid()};
+ $id('compact-toggle').onclick=()=>{compactMode=!compactMode;$id('compact-toggle').classList.toggle('on',compactMode);grid()};
+ const challenge=TOOLS.filter(t=>t.n);
+ const day=Math.floor(Date.now()/86400000),pick=challenge[day%challenge.length]||TOOLS[day%TOOLS.length];
+ $id('daily').innerHTML=`<div class="daily-icon">${pick.ic}</div><div class="daily-copy"><b>✨ Le défi TOOLIFY du jour</b><h3 style="margin:3px 0">${esc(pick.nom)}</h3><p>${esc(pick.desc)} · Une découverte différente chaque jour.</p></div><button class="btn" id="daily-open">Essayer maintenant →</button>`;
+ $id('daily-open').onclick=()=>openTool(pick.id);
+ const top=$id('backtop');window.addEventListener('scroll',()=>top.classList.toggle('show',window.scrollY>600),{passive:true});top.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+ // Keep the command palette and modal focus predictable.
+ const originalClose=closeModal;window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&byId(h)&&!CT)openTool(h)});
+})();
+
+paintTheme();
+refresh();
+{const h=location.hash.slice(1);if(h&&byId(h))openTool(h)}
+
+
+/* ===== TOOLIFY MEGA PACK : outils pratiques supplémentaires ===== */
+X('slugify','Générateur de slug URL','Texte','🔗','Transforme un titre en URL lisible.',v=>v.a.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),'Créer le slug',TA);
+X('dedoublon','Supprimer les doublons de lignes','Texte','🧹','Retire les lignes répétées en conservant leur ordre.',v=>[...new Set(v.a.split(/\r?\n/))].join('\n'),'Nettoyer',TA);
+X('trilignes','Trier les lignes','Texte','↕️','Trie les lignes par ordre alphabétique.',v=>v.a.split(/\r?\n/).sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'})).join('\n'),'Trier',TA);
+X('numerolignes','Numéroter les lignes','Texte','🔢','Ajoute un numéro à chaque ligne.',v=>v.a.split(/\r?\n/).map((x,i)=>(i+1)+'. '+x).join('\n'),'Numéroter',TA);
+X('findreplace','Rechercher et remplacer','Texte','🔍','Remplace toutes les occurrences d’un texte.',v=>v.a.split(v.b).join(v.c),'Remplacer',[['a','Texte source','ta'],['b','À rechercher','t'],['c','Remplacer par','t']]);
+X('extractemails','Extraire les e-mails','Texte','📧','Repère les adresses e-mail présentes dans un texte.',v=>[...new Set(v.a.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[])].join('\n')||'Aucune adresse trouvée.','Extraire',TA);
+X('extracturls','Extraire les liens','Texte','🌐','Extrait les URL HTTP et HTTPS.',v=>[...new Set(v.a.match(/https?:\/\/[^\s<>"']+/gi)||[])].join('\n')||'Aucun lien trouvé.','Extraire',TA);
+X('acronyme','Générateur d’acronyme','Texte','🔠','Crée un acronyme à partir d’une expression.',v=>v.a.trim().split(/\s+/).map(w=>w[0]||'').join('').toUpperCase(),'Créer',TA);
+X('liretemps','Temps de lecture estimé','Texte','⏱️','Estime le temps de lecture à 220 mots par minute.',v=>{const n=v.a.trim()?v.a.trim().split(/\s+/).length:0;return `${n} mots\n${Math.max(1,Math.ceil(n/220))} minute(s) environ`},'Estimer',TA);
+X('palindrome','Testeur de palindrome','Texte','🔁','Vérifie si un texte se lit dans les deux sens.',v=>{const t=v.a.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');return t=== [...t].reverse().join('')?'C’est un palindrome.':'Ce n’est pas un palindrome.'},'Tester',TA);
+X('jsonescape','Échapper du JSON','Développement','{}','Convertit un texte en chaîne JSON échappée.',v=>JSON.stringify(v.a),'Échapper',TA);
+X('jsonunescape','Déséchapper une chaîne JSON','Développement','{}','Décode une chaîne JSON entre guillemets.',v=>{try{return JSON.parse(v.a)}catch(e){throw'Chaîne JSON invalide (inclure les guillemets).'}},'Décoder',TA);
+X('jsonkeys','Lister les clés JSON','Développement','🗂️','Affiche les chemins des propriétés d’un JSON.',v=>{const o=JSON.parse(v.a),a=[];const walk=(x,p)=>{if(x&&typeof x==='object')Object.entries(x).forEach(([k,z])=>{const q=p?p+'.'+k:k;a.push(q);walk(z,q)})};walk(o,'');return a.join('\n')||'Aucune clé.'},'Lister',TA);
+X('jsonarray','JSON vers tableau','Développement','📊','Affiche les objets JSON sous forme de lignes CSV.',v=>{const x=JSON.parse(v.a);if(!Array.isArray(x)||!x.length||typeof x[0]!=='object')throw'Entrez un tableau JSON d’objets.';const k=[...new Set(x.flatMap(o=>Object.keys(o)))];return [k.join('\t'),...x.map(o=>k.map(a=>String(o[a]??'').replace(/\t/g,' ')).join('\t'))].join('\n')},'Convertir',TA);
+X('yamlhint','Vérificateur de structure YAML','Développement','🧾','Contrôle quelques erreurs courantes d’indentation YAML.',v=>{const l=v.a.split(/\r?\n/);const bad=l.map((x,i)=>/^\t/.test(x)?`Ligne ${i+1}: tabulation interdite`:/:\s*#/.test(x)?`Ligne ${i+1}: valeur vide possible`:null).filter(Boolean);return bad.length?bad.join('\n'):'Aucune anomalie simple détectée (validation YAML complète non effectuée).'},'Analyser',TA);
+X('regexescape','Échapper une regex','Développement','🧪','Échappe les caractères spéciaux pour une expression régulière.',v=>v.a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'Échapper',TA);
+X('regexflags','Guide des flags Regex','Développement','🧪','Explique les principaux drapeaux JavaScript Regex.',v=>{const f=v.a;return `g : global ${f.includes('g')?'✓':''}\ni : insensible à la casse ${f.includes('i')?'✓':''}\nm : multi-ligne ${f.includes('m')?'✓':''}\ns : dotAll ${f.includes('s')?'✓':''}\nu : Unicode ${f.includes('u')?'✓':''}\ny : sticky ${f.includes('y')?'✓':''}`},'Expliquer',TA);
+X('unixperm','Calculateur chmod','Développement','🔐','Convertit les permissions Unix en notation octale.',v=>{const n=v.a.trim();if(!/^[rwx-]{9}$/.test(n))throw'Entrez 9 caractères comme rwxr-xr--.';const a=[0,3,6].map(i=>[...n.slice(i,i+3)].reduce((s,c)=>s+(c==='r'?4:c==='w'?2:c==='x'?1:0),0));return `${a.join('')}\nPropriétaire ${a[0]} · Groupe ${a[1]} · Autres ${a[2]}`},'Convertir',[['a','Permissions (ex. rwxr-xr--)','t']]);
+X('sqlquote','Échapper une chaîne SQL','Développement','🗄️','Double les apostrophes pour une chaîne SQL littérale.',v=>"'" + v.a.replace(/'/g,"''") + "'",'Échapper',TA);
+X('htmllink','Générateur de lien HTML','Développement','🔗','Génère un lien HTML avec attributs sûrs.',v=>`<a href="${v.u.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" target="_blank" rel="noopener noreferrer">${v.t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</a>`,'Générer',[['u','URL','t'],['t','Texte du lien','t']]);
+X('metatags','Générateur de balises Meta','Développement','🏷️','Crée les balises title, description et Open Graph.',v=>`<title>${esc(v.t)}</title>\n<meta name="description" content="${esc(v.d)}">\n<meta property="og:title" content="${esc(v.t)}">\n<meta property="og:description" content="${esc(v.d)}">`,'Générer',[['t','Titre','t'],['d','Description','ta']]);
+X('robots','Générateur robots.txt','Développement','🤖','Crée un robots.txt simple pour ton site.',v=>`User-agent: *\n${v.a.trim()?`Disallow: ${v.a.trim()}`:'Allow: /'}\nSitemap: ${v.u.trim()||'https://exemple.com/sitemap.xml'}`,'Générer',[['a','Chemin à bloquer (facultatif)','t'],['u','URL du sitemap','t']]);
+X('canonical','Générateur URL canonique','Développement','🔗','Génère une balise canonical.',v=>{try{return `<link rel="canonical" href="${new URL(v.a).href}">`}catch(e){throw'URL invalide.'}},'Générer',TA);
+X('contrast','Contraste WCAG','Image','♿','Calcule le contraste entre deux couleurs HEX.',v=>{const lum=h=>{if(!/^#[0-9a-f]{6}$/i.test(h))throw'Couleur HEX invalide.';const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};const a=lum(v.a),b=lum(v.b),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);return `Contraste : ${r.toFixed(2)}:1\nWCAG AA texte normal : ${r>=4.5?'Réussi':'Échec'}\nWCAG AA grand texte : ${r>=3?'Réussi':'Échec'}\nAAA texte normal : ${r>=7?'Réussi':'Échec'}`},'Calculer',[['a','Couleur texte (#RRGGBB)','t','#111111'],['b','Couleur fond (#RRGGBB)','t','#ffffff']]);
+X('palette','Palette de couleurs','Image','🎨','Génère cinq couleurs harmonieuses à partir d’une teinte HEX.',v=>{if(!/^#[0-9a-f]{6}$/i.test(v.a))throw'Entrez une couleur #RRGGBB.';const n=parseInt(v.a.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return Array.from({length:5},(_,i)=>{const f=[.65,.82,1,1.18,1.35][i];return '#'+[r,g,b].map(x=>Math.max(0,Math.min(255,Math.round((x-128)*f+128))).toString(16).padStart(2,'0')).join('')}).join('\n')},'Générer',[['a','Couleur de base','t','#3b82f6']]);
+X('gradientcss','Générateur de dégradé CSS','Image','🌈','Crée un dégradé linéaire CSS.',v=>{if(!/^#[0-9a-f]{6}$/i.test(v.a)||!/^#[0-9a-f]{6}$/i.test(v.b))throw'Entrez deux couleurs HEX.';return `background: linear-gradient(${Math.max(0,Math.min(360,+v.d||90))}deg, ${v.a}, ${v.b});`},'Générer',[['a','Couleur 1','t','#ff7a1a'],['b','Couleur 2','t','#7c3aed'],['d','Angle (degrés)','n',90]]);
+X('shadowcss','Générateur box-shadow','Image','🖌️','Génère une ombre CSS personnalisable.',v=>`box-shadow: ${v.x}px ${v.y}px ${v.b}px ${v.s}px ${v.c};`, 'Générer',[['x','Décalage X','n',0],['y','Décalage Y','n',8],['b','Flou','n',24],['s','Extension','n',0],['c','Couleur CSS','t','rgba(0,0,0,.2)']]);
+X('flexcss','Aide-mémoire Flexbox','Image','📐','Génère un conteneur Flexbox.',v=>`.container {\n  display: flex;\n  flex-direction: ${v.d};\n  justify-content: ${v.j};\n  align-items: ${v.a};\n  gap: ${Math.max(0,+v.g||0)}px;\n}`,'Générer',[['d','Direction','s','row',['row','column','row-reverse','column-reverse']],['j','Justification','s','center',['flex-start','center','flex-end','space-between','space-around']],['a','Alignement','s','center',['stretch','center','flex-start','flex-end']],['g','Espacement (px)','n',12]]);
+X('emojiselect','Chercheur d’emojis','Fun','😀','Filtre une liste d’emojis par mots-clés ou colle tes favoris.',v=>{const all=['😀 😃 😄 😁 😆 😅 😂 🙂 🙃 😉 😊 😍 🥰 😎 🤔 🤗 😴 😭 😡 🤯 🥳','❤️ 🧡 💛 💚 💙 💜 🖤 🤍 💔 💯 ✨ ⭐ 🔥 🎉 🎯 🚀 💡 ✅ ❌ ⚠️','🐶 🐱 🐼 🦊 🐸 🐵 🦁 🐯 🐮 🐷 🐙 🦋 🌸 🌻 🌈 ☀️ 🌙','🍎 🍌 🍇 🍓 🍕 🍔 🍟 🍩 ☕ 🥑 🍣 🍰','⚽ 🏀 🎾 🎮 🎧 🎤 🎸 📚 💻 📱 📷'];return all.join('\n')+'\n\nCopie l’emoji souhaité.'},'Afficher',TA);
+X('roman','Convertisseur chiffres romains','Calcul','🏛️','Convertit un entier entre 1 et 3999 en chiffres romains.',v=>{let n=+v.a;if(!Number.isInteger(n)||n<1||n>3999)throw'Entrez un entier de 1 à 3999.';let out='';for(const [x,s] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=x){out+=s;n-=x}return out},'Convertir',[['a','Nombre (1 à 3999)','n',2026]]);
+X('binaire','Convertisseur binaire / décimal / hexadécimal','Calcul','🔢','Convertit un entier dans les bases 2, 10 et 16.',v=>{const n=BigInt(v.a);return `Binaire : ${n.toString(2)}\nDécimal : ${n.toString(10)}\nHexadécimal : ${n.toString(16).toUpperCase()}`},'Convertir',[['a','Entier décimal','t']]);
+X('moyenne','Calculateur de moyenne','Calcul','📊','Calcule moyenne, médiane et étendue d’une liste.',v=>{const a=v.a.split(/[;,\s]+/).filter(Boolean).map(Number);if(!a.length||a.some(Number.isNaN))throw'Entrez des nombres séparés par des virgules.';const s=[...a].sort((x,y)=>x-y),m=a.reduce((x,y)=>x+y,0)/a.length;return `Effectif : ${a.length}\nMoyenne : ${m.toFixed(3)}\nMédiane : ${(s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2)}\nMin : ${s[0]}\nMax : ${s.at(-1)}\nÉtendue : ${s.at(-1)-s[0]}`},'Calculer',TA);
+X('ecarttype','Calculateur d’écart-type','Calcul','📈','Calcule variance et écart-type d’une série.',v=>{const a=v.a.split(/[;,\s]+/).filter(Boolean).map(Number);if(!a.length||a.some(Number.isNaN))throw'Liste de nombres invalide.';const m=a.reduce((x,y)=>x+y,0)/a.length,va=a.reduce((x,y)=>x+(y-m)**2,0)/a.length;return `Moyenne : ${m}\nVariance : ${va}\nÉcart-type : ${Math.sqrt(va)}`},'Calculer',TA);
+X('regle3','Calculateur règle de trois','Calcul','🧮','Résout a/b = c/x.',v=>{num(v);if(!v.b)throw'B ne peut pas être zéro.';return `Résultat : ${(v.a*v.c/v.b).toFixed(6)}`},'Calculer',[['a','A','n'],['b','B','n'],['c','C','n']]);
+X('tauxcroissance','Taux de croissance','Finance','📈','Calcule la croissance entre une valeur initiale et finale.',v=>{num(v);if(!v.a)throw'Valeur initiale nulle.';return `${((v.b-v.a)/Math.abs(v.a)*100).toFixed(2)} %`},'Calculer',[['a','Valeur initiale','n'],['b','Valeur finale','n']]);
+X('remise','Calculateur de remise','Finance','🏷️','Calcule le prix après réduction.',v=>{num(v);if(v.b<0||v.b>100)throw'Taux entre 0 et 100.';return `Prix initial : ${eur(v.a)}\nRemise : ${eur(v.a*v.b/100)}\nPrix final : ${eur(v.a*(1-v.b/100))}`},'Calculer',[['a','Prix initial (€)','n'],['b','Remise (%)','n']]);
+X('interets','Intérêts composés','Finance','💶','Simule un capital avec intérêts composés annuels.',v=>{num(v);if(v.a<0||v.c<0||v.b<0)throw'Valeurs positives requises.';const f=v.a*(1+v.b/100)**v.c;return `Capital final : ${eur(f)}\nIntérêts : ${eur(f-v.a)}\nHors fiscalité et frais.`},'Simuler',[['a','Capital initial (€)','n'],['b','Taux annuel (%)','n'],['c','Durée (années)','n']]);
+X('budget','Répartition de budget','Finance','🧾','Répartit un budget selon trois pourcentages.',v=>{num(v);if(v.b+v.c>100||v.b<0||v.c<0)throw'Les deux taux doivent totaliser au plus 100 %.';return `Besoins : ${eur(v.a*v.b/100)}\nEnvies : ${eur(v.a*v.c/100)}\nÉpargne : ${eur(v.a*(100-v.b-v.c)/100)}`},'Répartir',[['a','Budget mensuel (€)','n'],['b','Besoins (%)','n',50],['c','Envies (%)','n',30]]);
+X('tauxendettement','Taux d’endettement','Finance','🏠','Rapport mensualités / revenus.',v=>{num(v);if(!v.c)throw'Revenu nul.';return `Taux d’endettement : ${(v.a/v.c*100).toFixed(2)} %\nReste après charges : ${eur(v.c-v.a-v.b)}`},'Calculer',[['a','Mensualités crédits (€)','n'],['b','Autres charges (€)','n',0],['c','Revenus nets (€)','n']]);
+X('conge','Calculateur de congés','Date','🏖️','Compte les jours calendaires entre deux dates.',v=>{if(!v.a||!v.b)throw'Choisissez les deux dates.';const d=Math.round((new Date(v.b)-new Date(v.a))/864e5)+1;if(d<0)throw'La fin doit être après le début.';return `${d} jour(s) calendaires inclusifs.`},'Calculer',[['a','Premier jour','d'],['b','Dernier jour','d']]);
+X('semaine','Numéro de semaine ISO','Date','📅','Donne le numéro de semaine ISO d’une date.',v=>{if(!v.a)throw'Choisissez une date.';const d=new Date(v.a);d.setHours(0,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const w=new Date(d.getFullYear(),0,4);return `Semaine ${1+Math.round(((d-w)/864e5-3+(w.getDay()+6)%7)/7)} · ${d.getFullYear()}`},'Calculer',[['a','Date','d']]);
+X('comptearebours','Compte à rebours','Date','⏳','Calcule le temps restant avant une date.',v=>{if(!v.a)throw'Choisissez une date.';const ms=new Date(v.a+'T23:59:59')-Date.now();if(ms<0)return'Cette date est passée.';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return `${d} jour(s), ${h} heure(s), ${m} minute(s)`},'Calculer',[['a','Date cible','d']]);
+X('conso','Calculateur consommation électrique','Calcul','⚡','Estime le coût d’un appareil électrique.',v=>{num(v);const k=v.a*v.b/1000*v.c;return `Énergie : ${k.toFixed(2)} kWh\nCoût estimé : ${eur(k*v.d)}\nEstimation indicative.`},'Calculer',[['a','Puissance (W)','n'],['b','Heures par jour','n'],['c','Nombre de jours','n',30],['d','Prix kWh (€)','n',.25]]);
+X('vitesse','Convertisseur vitesse','Conversion','🚗','Convertit km/h, m/s et mph.',v=>{const n=+v.a;if(!Number.isFinite(n))throw'Entrez une vitesse valide.';return `${n} km/h\n${(n/3.6).toFixed(3)} m/s\n${(n/1.609344).toFixed(3)} mph`},'Convertir',[['a','Vitesse en km/h','n']]);
+X('temperature','Convertisseur température','Conversion','🌡️','Convertit Celsius, Fahrenheit et Kelvin.',v=>{const c=+v.a;if(!Number.isFinite(c)||c< -273.15)throw'Température invalide.';return `${c} °C\n${(c*9/5+32).toFixed(2)} °F\n${(c+273.15).toFixed(2)} K`},'Convertir',[['a','Température en °C','n']]);
+X('volume','Convertisseur volume','Conversion','🧪','Convertit litres, millilitres et mètres cubes.',v=>{const n=+v.a;if(!Number.isFinite(n))throw'Valeur invalide.';return `${n} L\n${n*1000} mL\n${n/1000} m³\n${(n/3.785411784).toFixed(4)} gallons US`},'Convertir',[['a','Volume en litres','n']]);
+X('stockage','Convertisseur stockage','Conversion','💾','Convertit octets, Ko, Mo, Go et To en base décimale.',v=>{const n=+v.a;if(!Number.isFinite(n)||n<0)throw'Taille invalide.';return `${n} octets\n${(n/1e3).toFixed(3)} Ko\n${(n/1e6).toFixed(3)} Mo\n${(n/1e9).toFixed(6)} Go\n${(n/1e12).toFixed(9)} To`},'Convertir',[['a','Taille en octets','n']]);
+X('poidsideal','Repère IMC','Santé','⚖️','Calcule un IMC indicatif, sans diagnostic médical.',v=>{num(v);if(v.b<=0||v.a<=0)throw'Taille et poids doivent être positifs.';const x=v.a/(v.b*v.b);return `IMC : ${x.toFixed(1)}\nRepère adulte : ${x<18.5?'insuffisance pondérale':x<25?'corpulence dite normale':x<30?'surpoids':'obésité'}\nCe repère ne remplace pas un avis médical.`},'Calculer',[['a','Poids (kg)','n'],['b','Taille (m)','n']]);
+X('eau','Repère hydratation','Santé','💧','Estimation simplifiée de boisson quotidienne, non médicale.',v=>{const n=+v.a;if(!Number.isFinite(n)||n<1)throw'Poids invalide.';return `Repère indicatif : ${(n*0.03).toFixed(2)} L/jour.\nLes besoins varient selon activité, climat et santé.`},'Estimer',[['a','Poids (kg)','n']]);
+X('notes','Calculateur de notes','Calcul','🎓','Calcule une moyenne pondérée.',v=>{const a=v.a.split(/[;,\s]+/).filter(Boolean).map(Number),c=v.b.split(/[;,\s]+/).filter(Boolean).map(Number);if(!a.length||a.length!==c.length||a.some(Number.isNaN)||c.some(x=>!Number.isFinite(x)||x<0))throw'Entrez autant de notes que de coefficients.';const den=c.reduce((x,y)=>x+y,0);if(!den)throw'Somme des coefficients nulle.';return `Moyenne : ${(a.reduce((s,x,i)=>s+x*c[i],0)/den).toFixed(2)} / 20`},'Calculer',[['a','Notes séparées par virgules','t'],['b','Coefficients','t']]);
+X('citation','Générateur de citation simple','Productivité','📚','Prépare une référence bibliographique à compléter.',v=>`${v.a}. (${v.b||'s. d.'}). ${v.c}. ${v.d}.`,'Générer',[['a','Auteur','t'],['b','Année','t'],['c','Titre','t'],['d','Éditeur / URL','t']]);
+X('flashcards','Créateur de flashcards','Productivité','🗃️','Transforme des paires question/réponse séparées par | en cartes texte.',v=>v.a.split(/\r?\n/).map((l,i)=>{const p=l.split('|');return `Carte ${i+1}\nQ : ${(p[0]||'').trim()}\nR : ${(p.slice(1).join('|')||'').trim()}`}).join('\n\n'),'Créer',TA);
+X('objectif','Découpeur d’objectif SMART','Productivité','🎯','Aide à formuler un objectif mesurable.',v=>`Objectif : ${v.a}\nMesure : Comment sa réussite sera-t-elle mesurée ?\nAtteignable : Quelles ressources sont nécessaires ?\nPertinent : Pourquoi est-ce important ?\nÉchéance : Quelle date limite ?`,'Structurer',TA);
+X('meetingagenda','Ordre du jour de réunion','Productivité','🗓️','Génère un ordre du jour minuté.',v=>{const n=Math.max(1,Math.min(20,+v.b||4)),m=Math.max(5,+v.c||10);return `Réunion : ${v.a}\nDurée : ${n*m} minutes\n${Array.from({length:n},(_,i)=>`${i+1}. ${['Accueil et objectifs','Points à traiter','Décisions','Actions et responsables'][i%4]} — ${m} min`).join('\n')}`},'Générer',[['a','Sujet','t'],['b','Nombre de points','n',4],['c','Minutes par point','n',10]]);
+X('habitudes','Suivi d’habitudes imprimable','Productivité','🌱','Crée une grille de suivi sur 7 jours.',v=>`${v.a}\n${'Habitude'.padEnd(24)} Lun Mar Mer Jeu Ven Sam Dim\n${Array.from({length:7},(_,i)=>`${i+1}. ${'_'.repeat(22)} □   □   □   □   □   □   □`).join('\n')}`,'Créer',[['a','Nom de la semaine / habitude','t']]);
+X('cuisine','Convertisseur portions recette','Calcul','🍳','Adapte une quantité à un nouveau nombre de portions.',v=>{num(v);if(!v.b)throw'Nombre de portions initial nul.';return `Facteur : ${(v.c/v.b).toFixed(3)}\nNouvelle quantité : ${v.a*v.c/v.b}`},'Adapter',[['a','Quantité initiale','n'],['b','Portions initiales','n'],['c','Nouvelles portions','n']]);
+X('pourboirepartage','Partage d’addition','Calcul','🍽️','Calcule un pourboire et le montant par personne.',v=>{num(v);if(v.c<1)throw'Nombre de personnes invalide.';const total=v.a*(1+v.b/100);return `Total avec pourboire : ${eur(total)}\nPar personne : ${eur(total/v.c)}`},'Partager',[['a','Addition (€)','n'],['b','Pourboire (%)','n',10],['c','Personnes','n',2]]);
+X('pret','Simulateur mensualité de prêt','Finance','🏦','Estime une mensualité constante hors assurance et frais.',v=>{num(v);if(v.a<=0||v.c<=0||v.b<0)throw'Capital et durée doivent être positifs, taux non négatif.';const n=v.c*12,r=v.b/1200,m=r? v.a*r/(1-(1+r)**-n):v.a/n;return `Mensualité estimée : ${eur(m)}\nTotal remboursé : ${eur(m*n)}\nIntérêts : ${eur(m*n-v.a)}\nSimulation indicative, hors assurance et frais.`},'Simuler',[['a','Capital emprunté (€)','n'],['b','Taux annuel (%)','n'],['c','Durée (années)','n']]);
+X('marge','Calculateur marge commerciale','Finance','📦','Calcule marge brute et taux de marge.',v=>{num(v);if(v.a===0)throw'Prix de vente nul.';return `Marge : ${eur(v.a-v.b)}\nTaux de marge sur coût : ${v.b?((v.a-v.b)/v.b*100).toFixed(2)+' %':'n/a'}\nTaux de marque : ${((v.a-v.b)/v.a*100).toFixed(2)} %`},'Calculer',[['a','Prix de vente HT (€)','n'],['b','Coût d’achat HT (€)','n']]);
+X('tvaeuro','Calculateur prix HT/TTC rapide','Finance','🧾','Calcule la TVA et le prix TTC.',v=>{num(v);return `TVA : ${eur(v.a*v.b/100)}\nTTC : ${eur(v.a*(1+v.b/100))}`},'Calculer',[['a','Prix HT (€)','n'],['b','Taux TVA (%)','n',20]]);
+X('fraiskm','Indemnités kilométriques simplifiées','Finance','🚘','Calcule un remboursement au tarif kilométrique fourni.',v=>{num(v);return `Distance : ${v.a} km\nTaux : ${v.b.toFixed(3)} €/km\nMontant : ${eur(v.a*v.b)}\nLe barème applicable dépend de votre situation.`},'Calculer',[['a','Distance (km)','n'],['b','Taux €/km','n']]);
+X('dnsrecords','Aide-mémoire DNS','Réseau','🌐','Explique les principaux types d’enregistrements DNS.',v=>`A : IPv4\nAAAA : IPv6\nCNAME : alias d’un nom\nMX : serveur de messagerie\nTXT : texte de vérification / SPF / DKIM\nNS : serveurs DNS faisant autorité\nSOA : paramètres de zone\nSRV : service et port\n\nRecherche DNS réelle non exécutée ici.`,'Afficher',TA);
+X('ipcalc','Calculateur de sous-réseau IPv4','Réseau','🛜','Calcule réseau, broadcast et plage pour un CIDR IPv4.',v=>{const [ip,p]=v.a.split('/'),bits=+p,parts=ip.split('.').map(Number);if(parts.length!==4||parts.some(x=>!Number.isInteger(x)||x<0||x>255)||!Number.isInteger(bits)||bits<0||bits>32)throw'Entrez une IPv4/CIDR valide, ex. 192.168.1.10/24.';const n=parts.reduce((s,x)=>(s*256+x)>>>0,0)>>>0,mask=bits===0?0:(0xffffffff<<(32-bits))>>>0,net=(n&mask)>>>0,bcast=(net|(~mask>>>0))>>>0,fmt=x=>[x>>>24,x>>>16&255,x>>>8&255,x&255].join('.');return `Masque : ${fmt(mask)}\nRéseau : ${fmt(net)}\nBroadcast : ${fmt(bcast)}\nAdresse saisie : ${fmt(n)}\nPréfixe : /${bits}`},'Calculer',[['a','Adresse IPv4/CIDR','t','192.168.1.10/24']]);
+X('portinfo','Référence ports réseau','Réseau','🔌','Consulte les ports réseau courants.',v=>{const d={'20/21':'FTP','22':'SSH','23':'Telnet','25':'SMTP','53':'DNS','80':'HTTP','110':'POP3','123':'NTP','143':'IMAP','443':'HTTPS','445':'SMB','587':'SMTP submission','993':'IMAPS','3306':'MySQL','5432':'PostgreSQL','6379':'Redis','8080':'HTTP alternatif','27017':'MongoDB'};return d[v.a.trim()]||'Port non répertorié dans cette liste de référence.'},'Consulter',[['a','Numéro de port','t','443']]);
+X('useragent','Analyseur User-Agent','Internet','🧭','Affiche les informations de navigateur de cet appareil.',v=>`User-Agent : ${navigator.userAgent}\nLangue : ${navigator.language}\nPlateforme : ${navigator.platform}\nCookies : ${navigator.cookieEnabled?'activés':'désactivés'}`,'Analyser',TA);
+X('screeninfo','Informations écran','Internet','🖥️','Affiche la résolution et la densité de pixels.',v=>`Écran : ${screen.width} × ${screen.height}\nFenêtre : ${innerWidth} × ${innerHeight}\nPixel ratio : ${devicePixelRatio}\nOrientation : ${screen.orientation?.type||'inconnue'}`,'Afficher',TA);
+X('dateformat','Formateur de date','Date','🗓️','Affiche une date en formats français et ISO.',v=>{if(!v.a)throw'Choisissez une date.';const d=new Date(v.a+'T12:00:00');return `Français : ${d.toLocaleDateString('fr-FR',{dateStyle:'full'})}\nISO : ${v.a}\nUTC : ${d.toISOString()}`},'Formater',[['a','Date','d']]);
+X('timezone','Convertisseur fuseau horaire','Date','🌍','Convertit un instant UTC vers un fuseau IANA.',v=>{const d=new Date(v.a);if(isNaN(d))throw'Date/heure invalide.';try{return new Intl.DateTimeFormat('fr-FR',{dateStyle:'full',timeStyle:'long',timeZone:v.b}).format(d)}catch(e){throw'Fuseau horaire IANA invalide.'}},'Convertir',[['a','Date/heure ISO','t','2026-01-01T12:00:00Z'],['b','Fuseau (ex. Europe/Paris)','t','Europe/Paris']]);
+X('qrtext','Générateur de texte QR URL','Image','📲','Prépare un texte formaté pour un QR code.',v=>`TOOLIFY QR payload\n${v.a.trim()}`,'Préparer',TA);
+X('csvstats','Analyseur CSV simple','Conversion','📊','Compte lignes, colonnes et cellules non vides.',v=>{const l=v.a.trim().split(/\r?\n/),sep=(l[0].match(/;/g)||[]).length>(l[0].match(/,/g)||[]).length?';':',';const cols=l.map(x=>x.split(sep).length);return `Lignes : ${l.length}\nSéparateur probable : ${sep}\nColonnes première ligne : ${cols[0]}\nLignes avec nombre de colonnes différent : ${cols.filter(x=>x!==cols[0]).length}\nCellules non vides estimées : ${l.reduce((s,x)=>s+x.split(sep).filter(y=>y.trim()).length,0)}`},'Analyser',TA);
+X('csvsemicolon','CSV virgules vers points-virgules','Conversion','📄','Remplace les séparateurs simples (ne gère pas les guillemets CSV).',v=>v.a.split(/\r?\n/).map(l=>l.replace(/,/g,';')).join('\n'),'Convertir',TA);
+X('htmltable','Texte tabulé vers tableau HTML','Développement','📋','Convertit un texte tabulé en tableau HTML échappé.',v=>{const rows=v.a.split(/\r?\n/).map(x=>x.split('\t'));return '<table>\\n'+rows.map((r,i)=>'  <tr>'+r.map(c=>i===0?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')+'</tr>').join('\n')+'\n</table>'},'Convertir',TA);
+X('checklisttext','Générateur de checklist Markdown','Productivité','☑️','Transforme chaque ligne en case à cocher Markdown.',v=>v.a.split(/\r?\n/).filter(x=>x.trim()).map(x=>'- [ ] '+x.trim()).join('\n'),'Générer',TA);
+X('pomodoro-plan','Planificateur Pomodoro','Productivité','🍅','Crée un planning de sessions de concentration.',v=>{const n=Math.max(1,Math.min(12,+v.a||4)),f=Math.max(1,+v.b||25),p=Math.max(1,+v.c||5);return Array.from({length:n},(_,i)=>`Pomodoro ${i+1} : ${f} min de focus${i<n-1?` puis ${p} min de pause`:''}`).join('\n')+`\nTemps de focus total : ${n*f} min`},'Planifier',[['a','Nombre de sessions','n',4],['b','Focus (minutes)','n',25],['c','Pause (minutes)','n',5]]);
+X('randomchoice','Tirage au sort dans une liste','Fun','🎲','Choisit un élément aléatoire parmi des lignes.',v=>{const a=v.a.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!a.length)throw'Ajoutez au moins un choix.';return a[crypto.getRandomValues(new Uint32Array(1))[0]%a.length]},'Tirer au sort',TA);
+X('dice','Lancer de dés','Fun','🎲','Simule plusieurs dés à six faces.',v=>{const n=Math.max(1,Math.min(100,+v.a||1)),a=Array.from({length:n},()=>crypto.getRandomValues(new Uint32Array(1))[0]%6+1);return `${a.join(' + ')}\nTotal : ${a.reduce((x,y)=>x+y,0)}`},'Lancer',[['a','Nombre de dés (1 à 100)','n',2]]);
+X('coin','Pile ou face','Fun','🪙','Effectue un tirage aléatoire cryptographique.',v=>crypto.getRandomValues(new Uint32Array(1))[0]%2?'Pile':'Face','Lancer',TA);
+X('bingo','Générateur de nombres de loto','Fun','🎱','Tire des nombres uniques dans une plage.',v=>{const max=Math.max(1,Math.min(1000,+v.b||49)),n=Math.max(1,Math.min(max,+v.a||6)),a=new Set();while(a.size<n)a.add(crypto.getRandomValues(new Uint32Array(1))[0]%max+1);return [...a].sort((x,y)=>x-y).join(' · ')},'Tirer',[['a','Quantité','n',6],['b','Maximum','n',49]]);
+
+/* ===== TOOLIFY RESEARCH EDITION : fonctions avancées inspirées des meilleures pratiques du marché ===== */
+const parseCSV=(src,sep)=>{const rows=[];let row=[],cell='',q=false;for(let i=0;i<src.length;i++){const c=src[i];if(q){if(c==='"'&&src[i+1]==='"'){cell+='"';i++}else if(c==='"')q=false;else cell+=c}else if(c==='"')q=true;else if(c===sep){row.push(cell);cell=''}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell=''}else cell+=c}if(q)throw'CSV invalide : guillemet non fermé.';row.push(cell.replace(/\r$/,''));if(row.some(x=>x!==''))rows.push(row);return rows};
+const csvCell=x=>{const s=x==null?'':typeof x==='object'?JSON.stringify(x):String(x);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+X('csvjsonpro','Convertisseur CSV → JSON avancé','Conversion','📊','Convertit un CSV avec guillemets, virgules internes et retours à la ligne.',v=>{const sep=v.b||',';if(sep.length!==1)throw'Le séparateur doit être un seul caractère.';const rows=parseCSV(v.a,sep);if(rows.length<2)throw'Ajoutez une ligne d’en-têtes et au moins une ligne de données.';const h=rows.shift();return JSON.stringify(rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??'']))),null,2)},'Convertir',[['a','Contenu CSV','ta'],['b','Séparateur (, ; ou tabulation)','t',',']]);
+X('jsoncsvpro','Convertisseur JSON → CSV avancé','Conversion','📄','Convertit un tableau JSON d’objets en CSV avec échappement correct.',v=>{const a=JSON.parse(v.a);if(!Array.isArray(a)||!a.length||a.some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw'Entrez un tableau non vide d’objets JSON.';const h=[...new Set(a.flatMap(x=>Object.keys(x)))];return [h.map(csvCell).join(','),...a.map(o=>h.map(k=>csvCell(o[k])).join(','))].join('\r\n')},'Convertir',TA);
+X('jsondiff','Comparateur JSON','Développement','⚖️','Compare deux JSON et liste précisément les propriétés ajoutées, supprimées ou modifiées.',v=>{const a=JSON.parse(v.a),b=JSON.parse(v.b),out=[];const walk=(x,y,p)=>{if(JSON.stringify(x)===JSON.stringify(y))return;if(x&&y&&typeof x==='object'&&typeof y==='object'&&!Array.isArray(x)&&!Array.isArray(y)){for(const k of new Set([...Object.keys(x),...Object.keys(y)])){const q=p?p+'.'+k:k;if(!(k in y))out.push('- '+q+' : '+JSON.stringify(x[k]));else if(!(k in x))out.push('+ '+q+' : '+JSON.stringify(y[k]));else walk(x[k],y[k],q)}}else out.push('~ '+(p||'(racine)')+' : '+JSON.stringify(x)+' → '+JSON.stringify(y))};walk(a,b,'');return out.length?out.join('\n'):'Aucune différence.'},'Comparer',[['a','JSON original','ta'],['b','JSON modifié','ta']]);
+X('json2ts','JSON → TypeScript','Développement','TS','Génère une interface TypeScript à partir d’un objet ou tableau JSON.',v=>{const data=JSON.parse(v.a),name=(v.b||'Generated').replace(/[^a-zA-Z0-9_$]/g,'')||'Generated';const type=(x,n)=>{if(x===null)return'null';if(Array.isArray(x)){if(!x.length)return'unknown[]';return'('+[...new Set(x.map(z=>type(z,n+'Item')))].join(' | ')+')[]'}if(typeof x==='object'){const fields=Object.entries(x).map(([k,val])=>`  ${/^[$A-Z_a-z][$\w]*$/.test(k)?k:JSON.stringify(k)}${val===null?'?':''}: ${type(val,n+k)};`);return`{\n${fields.join('\n')}\n}`}return typeof x};const root=Array.isArray(data)?data[0]||{}:data;return `export interface ${name} ${type(root,name)}\n`},'Générer',[['a','JSON source','ta'],['b','Nom de l’interface','t','Generated']]);
+X('textdiff','Comparateur de textes','Texte','📝','Compare deux textes ligne par ligne et montre les lignes ajoutées ou supprimées.',v=>{const a=v.a.split(/\r?\n/),b=v.b.split(/\r?\n/),out=[],n=Math.max(a.length,b.length);for(let i=0;i<n;i++){if(a[i]===b[i])continue;if(a[i]!==undefined)out.push('- '+a[i]);if(b[i]!==undefined)out.push('+ '+b[i])}return out.length?out.join('\n'):'Les deux textes sont identiques.'},'Comparer',[['a','Texte A','ta'],['b','Texte B','ta']]);
+X('urlparser','Analyseur d’URL détaillé','Internet','🔎','Décompose une URL et ses paramètres.',v=>{let u;try{u=new URL(v.a)}catch{throw'URL invalide.'}return `Protocole : ${u.protocol}\nHôte : ${u.hostname}\nPort : ${u.port||'(défaut)'}\nIdentifiants : ${u.username?'présents':'aucun'}\nChemin : ${u.pathname}\nFragment : ${u.hash||'(aucun)'}\nParamètres :\n${[...u.searchParams].map(([k,x])=>k+' = '+x).join('\n')||'(aucun)'}`},'Analyser',[['a','URL complète','t','https://exemple.com/page?source=toolify']]);
+
+/* === TOOLIFY ONLINE SERVICES ===
+   Public Supabase URL + anon key are configured here; never put service_role or AI secret keys in this file.
+   AI endpoint must be a server-side proxy at /api/ai/chat. Community endpoint optional: /api/suggestions.
+*/
+(()=>{
+ const CONFIG={supabaseUrl:'',supabaseAnonKey:'',aiEndpoint:'/api/ai/chat',suggestionsEndpoint:'/api/suggestions'};
+ const $=id=>document.getElementById(id);
+ const log=$('ai-log'), status=$('ai-status'), authStatus=$('auth-status');
+ function addMsg(role,content){const d=document.createElement('div');d.className='ai-msg '+role;d.textContent=content;log.appendChild(d);log.scrollTop=log.scrollHeight}
+ $('ai-clear').onclick=()=>{log.innerHTML='';addMsg('bot','Conversation effacée. Pose-moi une nouvelle question !')};
+ $('ai-form').onsubmit=async e=>{
+  e.preventDefault();const prompt=$('ai-prompt').value.trim();if(!prompt)return;
+  addMsg('user',prompt);$('ai-prompt').value='';$('ai-send').disabled=true;
+  try{const r=await fetch(CONFIG.aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt})});
+   if(!r.ok)throw Error('Serveur IA indisponible ('+r.status+').');
+   const data=await r.json();const answer=data.answer||data.message||data.output_text;
+   if(!answer)throw Error('Réponse IA vide ou format non reconnu.');addMsg('bot',String(answer));
+  }catch(err){addMsg('bot','L’IA en ligne n’est pas encore reliée. '+err.message+' Configure un backend sécurisé /api/ai/chat avec un fournisseur IA.');}
+  finally{$('ai-send').disabled=false;$('ai-prompt').focus()}
+ };
+ const KEY='toolify-suggestions-v1';let suggestions=[];let popular=true;
+ const seed=[['Mode hors ligne installable','Installer TOOLIFY comme une application PWA.'],['Générateur de CV intelligent','Créer et exporter un CV professionnel.'],['Outils collaboratifs','Partager un espace et travailler à plusieurs.']];
+ try{suggestions=JSON.parse(localStorage.getItem(KEY)||'null')||seed.map((x,i)=>({id:'seed'+i,title:x[0],desc:x[1],votes:0,created:Date.now()-i}))}catch{suggestions=[]}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(suggestions))}catch{}};
+ function render(){const list=$('suggest-list');const data=[...suggestions].sort((a,b)=>popular?(b.votes-a.votes||b.created-a.created):(b.created-a.created));
+  list.innerHTML='';if(!data.length){list.textContent='Aucune idée pour le moment. Lance la première !';return}
+  data.slice(0,30).forEach(item=>{const el=document.createElement('div');el.className='suggest-item';const vote=document.createElement('button');vote.className='suggest-vote';vote.type='button';vote.textContent='▲ '+item.votes;vote.setAttribute('aria-label','Voter pour '+item.title);vote.onclick=()=>{const voted=JSON.parse(localStorage.getItem('toolify-voted')||'[]');if(voted.includes(item.id))return;item.votes++;voted.push(item.id);localStorage.setItem('toolify-voted',JSON.stringify(voted));save();render()};const copy=document.createElement('div');const title=document.createElement('strong');title.textContent=item.title;const desc=document.createElement('small');desc.textContent=item.desc||'Suggestion de la communauté';copy.append(title,desc);el.append(vote,copy);list.append(el)});
+ }
+ $('suggest-form').onsubmit=async e=>{e.preventDefault();const title=$('suggest-title').value.trim(),desc=$('suggest-desc').value.trim();if(!title)return;
+  const item={id:'idea-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title,desc,votes:0,created:Date.now()};
+  suggestions.push(item);save();render();$('suggest-form').reset();
+  try{const r=await fetch(CONFIG.suggestionsEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,description:desc})});if(r.ok)$('suggest-status').textContent='Idée envoyée au serveur communautaire.';else $('suggest-status').textContent='Idée enregistrée sur cet appareil (serveur communautaire à configurer).'}catch{$('suggest-status').textContent='Idée enregistrée sur cet appareil. Pour la partager à tous, configure /api/suggestions.'}
+ };
+ $('suggest-sort').onclick=()=>{popular=!popular;$('suggest-sort').textContent='Trier : '+(popular?'populaires':'récentes');render()};render();
+ // Supabase Auth: optional CDN SDK; project credentials intentionally not fabricated.
+ let supa=null;
+ function setSession(user){authStatus.textContent=user?'Connecté : '+user.email:'Non connecté';$('auth-logout').hidden=!user}
+ function initAuth(){if(!CONFIG.supabaseUrl||!CONFIG.supabaseAnonKey){authStatus.textContent='À activer : renseigne supabaseUrl et supabaseAnonKey dans CONFIG, puis configure les règles Auth du projet.';return}
+  const start=()=>{if(!window.supabase?.createClient){authStatus.textContent='SDK Supabase indisponible.';return}
+   supa=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey);
+   supa.auth.getSession().then(({data})=>setSession(data.session?.user||null));
+   supa.auth.onAuthStateChange((_event,session)=>setSession(session?.user||null));
+  };if(window.supabase)start();else{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sc.onload=start;sc.onerror=()=>authStatus.textContent='Impossible de charger Supabase.';document.head.append(sc)}
+ }
+ initAuth();
+ async function auth(mode){if(!supa){authStatus.textContent='Configure d’abord Supabase dans CONFIG.';return}
+  const email=$('auth-email').value.trim(),password=$('auth-password').value;
+  try{const result=mode==='signup'?await supa.auth.signUp({email,password}):await supa.auth.signInWithPassword({email,password});
+   if(result.error)throw result.error;authStatus.textContent=mode==='signup'?'Compte créé. Vérifie ton e-mail si la confirmation est activée.':'Connexion réussie.';
+  }catch(err){authStatus.textContent='Erreur : '+err.message}
+ }
+ $('auth-form').onsubmit=e=>{e.preventDefault();auth('login')};$('auth-signup').onclick=()=>auth('signup');$('auth-logout').onclick=async()=>{if(supa)await supa.auth.signOut()};
+})();
+
+</script>
+
+<script id="toolify-nebula-layout">
+(()=>{
+ const header=document.querySelector('header'),nav=document.querySelector('.nav'),wrap=document.querySelector('.wrap');
+ if(!header||!nav||!wrap)return;
+ const search=nav.querySelector('.search');
+ const top=document.createElement('div');top.id='toolify-topbar';
+ if(search)top.appendChild(search);
+ const spacer=document.createElement('div');spacer.className='top-spacer';top.appendChild(spacer);
+ const pill=document.createElement('div');pill.className='top-pill';pill.innerHTML='<span class="top-live"></span><b>TOOLIFY</b><span>· Espace gratuit</span>';top.appendChild(pill);
+ document.body.insertBefore(top,wrap);
+ const links=[...nav.querySelectorAll('.nl')];
+ const labels={'#outils':'Tous les outils','#communaute':'Communauté & idées','#compte':'Mon compte','#fonctionnalites':'Personnalisation','#classement':'Classement','#comparer':'Comparer','#faq':'Centre d’aide'};
+ links.forEach(a=>{const h=a.getAttribute('href');if(labels[h])a.textContent=labels[h]});
+ const logo=nav.querySelector('.logo');if(logo){logo.innerHTML='<span>ϟ</span> TOOLIFY';}
+ const cap=document.createElement('div');cap.textContent='ESPACE DE TRAVAIL';cap.style.cssText='font-size:10px;letter-spacing:.16em;color:#737da8;font-weight:800;padding:12px 12px 2px';
+ nav.insertBefore(cap,links[0]||nav.firstChild);
+ const catcap=document.createElement('div');catcap.textContent='EXPLORER';catcap.style.cssText='font-size:10px;letter-spacing:.16em;color:#737da8;font-weight:800;padding:18px 12px 2px';
+ const firstTool=links.find(a=>a.getAttribute('href')==='#outils');if(firstTool)nav.insertBefore(catcap,firstTool);
+ const account=links.find(a=>a.getAttribute('href')==='#compte');if(account)account.textContent='Compte & profil';
+ const theme=nav.querySelector('#tb');if(theme){theme.title='Changer le thème';theme.setAttribute('aria-label','Changer le thème')}
+ // Keep every original section and tool intact; only adjust the visual hierarchy.
+ const hero=wrap.querySelector('.hero');if(hero){const badge=hero.querySelector('.bdg');if(badge)badge.innerHTML='<i></i><b style="font-weight:500">PLATEFORME D’OUTILS · GRATUIT & ACCESSIBLE</b>';const h=hero.querySelector('h1');if(h)h.innerHTML='L’espace où tout devient <b>simple.</b>';const p=hero.querySelector('#hp');if(p&&!p.textContent.trim())p.textContent='Des outils puissants pour créer, convertir, analyser et gagner du temps. Tout au même endroit.';}
+ const stats=wrap.querySelector('#stats');if(stats){const obs=new MutationObserver(()=>{stats.querySelectorAll('.st').forEach((el,i)=>{if(!el.dataset.nebula){el.dataset.nebula='1';const symbols=['✦','▦','◇','↗'];const icon=document.createElement('span');icon.textContent=symbols[i%4];icon.style.cssText='float:right;color:#9b8cff;font-size:20px;opacity:.85';el.prepend(icon)}})});obs.observe(stats,{childList:true,subtree:true});}
+ // Active sidebar state follows the current section.
+ const allLinks=[...nav.querySelectorAll('.nl')];const update=()=>{const hash=location.hash||'#outils';allLinks.forEach(a=>{const on=a.getAttribute('href')===hash;a.style.background=on?'linear-gradient(110deg,rgba(124,76,255,.28),rgba(55,100,255,.13))':'';a.style.borderColor=on?'rgba(139,110,255,.3)':'transparent';a.style.color=on?'#fff':''})};window.addEventListener('hashchange',update);update();
+})();
+</script>
+
+</body>
+</html>
