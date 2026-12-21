@@ -947,7 +947,7 @@ X('urlparser','Analyseur d’URL détaillé','Internet','🔎','Décompose une U
    AI endpoint must be a server-side proxy at /api/ai/chat. Community endpoint optional: /api/suggestions.
 */
 (()=>{
- const CONFIG={supabaseUrl:'',supabaseAnonKey:'',aiEndpoint:'/api/ai/chat',suggestionsEndpoint:'/api/suggestions'};
+ const CONFIG={supabaseUrl:'',supabaseAnonKey:'',aiEndpoint:'https://toolify-ai.elion7721.workers.dev/api/ai/chat',suggestionsEndpoint:'/api/suggestions'};
  const $=id=>document.getElementById(id);
  const log=$('ai-log'), status=$('ai-status'), authStatus=$('auth-status');
  function addMsg(role,content){const d=document.createElement('div');d.className='ai-msg '+role;d.textContent=content;log.appendChild(d);log.scrollTop=log.scrollHeight}
