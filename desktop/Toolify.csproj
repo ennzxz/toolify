@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>0.1.0-preview.1</Version>
+    <ApplicationIcon>assets/Toolify.ico</ApplicationIcon>
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>embedded</DebugType>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+    <EmbeddedResource Include="$(NuGetPackageRoot)/microsoft.web.webview2/1.0.4443.33/LICENSE.txt" LogicalName="WebView2-license" />
+    <EmbeddedResource Include="$(NuGetPackageRoot)/microsoft.web.webview2/1.0.4443.33/NOTICE.txt" LogicalName="WebView2-notice" />
+    <EmbeddedResource Include="$(NuGetPackageRoot)/microsoft.windowsdesktop.app.runtime.win-x64/10.0.16/LICENSE" LogicalName="Desktop-license" />
+    <EmbeddedResource Include="$(NuGetPackageRoot)/microsoft.netcore.app.runtime.win-x64/10.0.16/LICENSE.TXT" LogicalName="Runtime-license" />
+    <EmbeddedResource Include="$(NuGetPackageRoot)/microsoft.netcore.app.runtime.win-x64/10.0.16/THIRD-PARTY-NOTICES.TXT" LogicalName="Runtime-notices" />
+  </ItemGroup>
+  <!-- WebView2 adds a WPF assembly even in WinForms-only projects. -->
+  <Target Name="WinFormsReferences" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference->WithMetadataValue('Filename', 'Microsoft.Web.WebView2.Wpf'))" />
+    </ItemGroup>
+  </Target>
+</Project>
