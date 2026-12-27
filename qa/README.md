@@ -13,7 +13,9 @@ node --test security_headers.test.mjs
 
 Catalogue validator: field structure, unique stable IDs, inputs/outputs, declared modes, AI request limits. Local entries may have null limits. Duplicate titles are warnings, not failures.
 
-The validator does not execute tools. Independently run functional assertions for each tool with synthetic inputs; never exercise paid AI calls or real account/payment/database writes from the audit. On 2026-12-27 the catalogue passed structural checks for 1,515/1,515 entries (72 studios, 1,432 local, 82 AI, one hybrid). A real browser verified 13 numerical calculations with synthetic input 10;20;30. Exhaustive functional and export checks remain outstanding.
+The validator does not execute tools. Independently run functional assertions for each tool with synthetic inputs; never exercise paid AI calls or real account/payment/database writes from the audit. On 2026-12-27 the catalogue passed structural checks for 1,515/1,515 entries (72 studios, 1,432 local, 82 AI, one hybrid). A real browser verified 40 distinct numerical tools with synthetic inputs and one division-by-zero error case. See functional_cases.json for inputs and observed results. Exhaustive functional and export checks remain outstanding.
+
+For repeatability, browser_check.py replays these fixtures at a localhost test origin and blocks non-local requests. Its Python syntax and rejection of a public URL were verified; a full local run was blocked by the absent Chromium binary in the execution environment. The recorded browser results were produced independently in the cloud browser at the public site, not by this script.
 
 ## Candidate security header function
 `security_headers.mjs` is a unit-tested candidate for HTML responses only. It preserves existing explicit policies and streaming bodies. Integrate and verify it against the real Worker and user-visible tools in an isolated environment before considering release. Do not enforce an untested CSP or embedding/media permissions change.

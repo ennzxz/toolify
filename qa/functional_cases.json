@@ -1,0 +1,510 @@
+{
+  "version": "AI Toolify Rubis",
+  "date": "2026-12-27",
+  "scope": "Public Chromium UI, synthetic local inputs; no AI request",
+  "cases": [
+    {
+      "id": "24-1",
+      "title": "Moyenne arithmétique",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 20,
+      "observed": 20,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "24-2",
+      "title": "Écart absolu moyen",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 6.666666666666667,
+      "observed": 6.66666667,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "24-4",
+      "title": "Moyenne géométrique",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 18.171205928321395,
+      "observed": 18.1712059,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "24-5",
+      "title": "Moyenne harmonique",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 16.363636363636363,
+      "observed": 16.3636364,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "24-7",
+      "title": "Maximum",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 30,
+      "observed": 30,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "24-8",
+      "title": "Minimum",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 10,
+      "observed": 10,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "24-9",
+      "title": "Médiane",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 20,
+      "observed": 20,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "24-11",
+      "title": "Produit des valeurs",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 6000,
+      "observed": 6000,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "24-14",
+      "title": "Écart type population",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 8.16496580927726,
+      "observed": 8.16496581,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "24-15",
+      "title": "Écart type échantillon",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 10,
+      "observed": 10,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "24-16",
+      "title": "Somme totale",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 60,
+      "observed": 60,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "24-18",
+      "title": "Variance population",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 66.66666666666667,
+      "observed": 66.6666667,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "24-19",
+      "title": "Variance échantillon",
+      "fields": {
+        "Série": "10 ; 20 ; 30"
+      },
+      "button": "Calculer →",
+      "expected": 100,
+      "observed": 100,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "28-1",
+      "title": "Valeur absolue",
+      "fields": {
+        "Nombre": "-12"
+      },
+      "button": "Calculer →",
+      "expected": 12,
+      "observed": 12,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "28-2",
+      "title": "Arrondi pair supérieur en module",
+      "fields": {
+        "Nombre": "5"
+      },
+      "button": "Calculer →",
+      "expected": 6,
+      "observed": 6,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "28-3",
+      "title": "Arrondi impair supérieur en module",
+      "fields": {
+        "Nombre": "6"
+      },
+      "button": "Calculer →",
+      "expected": 7,
+      "observed": 7,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "28-4",
+      "title": "Factorielle",
+      "fields": {
+        "Nombre": "5"
+      },
+      "button": "Calculer →",
+      "expected": 120,
+      "observed": 120,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "28-5",
+      "title": "Double factorielle",
+      "fields": {
+        "Nombre": "5"
+      },
+      "button": "Calculer →",
+      "expected": 15,
+      "observed": 15,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "28-6",
+      "title": "Fonction gamma",
+      "fields": {
+        "Nombre": "5"
+      },
+      "button": "Calculer →",
+      "expected": 24,
+      "observed": 24,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "28-7",
+      "title": "Logarithme de gamma",
+      "fields": {
+        "Nombre": "5"
+      },
+      "button": "Calculer →",
+      "expected": 3.1780538303479458,
+      "observed": 3.17805383,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "28-8",
+      "title": "Signe d’un réel",
+      "fields": {
+        "Nombre": "-5"
+      },
+      "button": "Calculer →",
+      "expected": -1,
+      "observed": -1,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "28-10",
+      "title": "Racine du produit par π",
+      "fields": {
+        "Nombre": "4"
+      },
+      "button": "Calculer →",
+      "expected": 3.5449077018110318,
+      "observed": 3.5449077,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "28-12",
+      "title": "Lire un nombre romain",
+      "fields": {
+        "Nombre romain": "XIV"
+      },
+      "button": "Exécuter →",
+      "expected": 14,
+      "observed": 14,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "28-13",
+      "title": "Reste de division",
+      "fields": {
+        "Nombre": "17",
+        "Diviseur": "5"
+      },
+      "button": "Calculer →",
+      "expected": 2,
+      "observed": 2,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "28-14",
+      "title": "Quotient entier",
+      "fields": {
+        "Nombre": "17",
+        "Diviseur": "5"
+      },
+      "button": "Calculer →",
+      "expected": 3,
+      "observed": 3,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "29-1",
+      "title": "Combinaisons sans répétition",
+      "fields": {
+        "Éléments": "5",
+        "Tirage": "2"
+      },
+      "button": "Calculer →",
+      "expected": 10,
+      "observed": 10,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "29-2",
+      "title": "Combinaisons avec répétition",
+      "fields": {
+        "Éléments": "5",
+        "Tirage": "2"
+      },
+      "button": "Calculer →",
+      "expected": 15,
+      "observed": 15,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "29-3",
+      "title": "Arrangements simples",
+      "fields": {
+        "Éléments": "5",
+        "Tirage": "2"
+      },
+      "button": "Calculer →",
+      "expected": 20,
+      "observed": 20,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "29-4",
+      "title": "Arrangements avec répétition",
+      "fields": {
+        "Éléments": "5",
+        "Tirage": "2"
+      },
+      "button": "Calculer →",
+      "expected": 25,
+      "observed": 25,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "29-6",
+      "title": "ET bit à bit",
+      "fields": {
+        "A": "6",
+        "B": "3"
+      },
+      "button": "Calculer →",
+      "expected": 2,
+      "observed": 2,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "29-7",
+      "title": "OU bit à bit",
+      "fields": {
+        "A": "6",
+        "B": "3"
+      },
+      "button": "Calculer →",
+      "expected": 7,
+      "observed": 7,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "29-8",
+      "title": "OU exclusif binaire",
+      "fields": {
+        "A": "6",
+        "B": "3"
+      },
+      "button": "Calculer →",
+      "expected": 5,
+      "observed": 5,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "29-9",
+      "title": "Décalage binaire gauche",
+      "fields": {
+        "A": "3",
+        "B": "2"
+      },
+      "button": "Calculer →",
+      "expected": 12,
+      "observed": 12,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "29-10",
+      "title": "Décalage binaire droit",
+      "fields": {
+        "A": "12",
+        "B": "2"
+      },
+      "button": "Calculer →",
+      "expected": 3,
+      "observed": 3,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "30-1",
+      "title": "Sinus",
+      "fields": {
+        "Angle en radians": "0"
+      },
+      "button": "Calculer →",
+      "expected": 0,
+      "observed": 0,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "30-2",
+      "title": "Cosinus",
+      "fields": {
+        "Angle en radians": "0"
+      },
+      "button": "Calculer →",
+      "expected": 1,
+      "observed": 1,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "30-3",
+      "title": "Tangente",
+      "fields": {
+        "Angle en radians": "0"
+      },
+      "button": "Calculer →",
+      "expected": 0,
+      "observed": 0,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "30-7",
+      "title": "Arc sinus",
+      "fields": {
+        "x": "0.5"
+      },
+      "button": "Calculer →",
+      "expected": 0.5235987755982989,
+      "observed": 0.523598776,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "30-8",
+      "title": "Arc cosinus",
+      "fields": {
+        "x": "0.5"
+      },
+      "button": "Calculer →",
+      "expected": 1.0471975511965979,
+      "observed": 1.04719755,
+      "status": "pass",
+      "tolerance": 1e-05
+    },
+    {
+      "id": "30-9",
+      "title": "Arc tangente",
+      "fields": {
+        "x": "1"
+      },
+      "button": "Calculer →",
+      "expected": 0.7853981633974483,
+      "observed": 0.785398163,
+      "status": "pass",
+      "tolerance": 1e-05
+    }
+  ],
+  "error_cases": [
+    {
+      "id": "28-13",
+      "title": "Reste de division",
+      "fields": {
+        "Nombre": "17",
+        "Diviseur": "0"
+      },
+      "observed": "Calcul impossible. Vérifie les valeurs, le format et les unités.",
+      "status": "pass"
+    }
+  ]
+}
