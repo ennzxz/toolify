@@ -952,16 +952,25 @@ X('urlparser','Analyseur d’URL détaillé','Internet','🔎','Décompose une U
  const log=$('ai-log'), status=$('ai-status'), authStatus=$('auth-status');
  function addMsg(role,content){const d=document.createElement('div');d.className='ai-msg '+role;d.textContent=content;log.appendChild(d);log.scrollTop=log.scrollHeight}
  $('ai-clear').onclick=()=>{log.innerHTML='';addMsg('bot','Conversation effacée. Pose-moi une nouvelle question !')};
- $('ai-form').onsubmit=async e=>{
-  e.preventDefault();const prompt=$('ai-prompt').value.trim();if(!prompt)return;
-  addMsg('user',prompt);$('ai-prompt').value='';$('ai-send').disabled=true;
-  try{const r=await fetch(CONFIG.aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt})});
-   if(!r.ok)throw Error('Serveur IA indisponible ('+r.status+').');
-   const data=await r.json();const answer=data.answer||data.message||data.output_text;
-   if(!answer)throw Error('Réponse IA vide ou format non reconnu.');addMsg('bot',String(answer));
-  }catch(err){addMsg('bot','L’IA en ligne n’est pas encore reliée. '+err.message+' Configure un backend sécurisé /api/ai/chat avec un fournisseur IA.');}
-  finally{$('ai-send').disabled=false;$('ai-prompt').focus()}
- };
+ async function submitAi(e){
+ e.preventDefault();
+ const send=$('ai-send'), input=$('ai-prompt');
+ if(send.disabled)return;
+ const prompt=input.value.trim();if(!prompt)return;
+ send.disabled=true;addMsg('user',prompt);input.value='';
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const r=await fetch(CONFIG.aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt}),signal:controller.signal});
+  if(!r.ok)throw Error('Serveur IA indisponible ('+r.status+').');
+  const data=await r.json();const answer=data?.answer??data?.message??data?.output_text;
+  if(typeof answer!=='string'||!answer.trim())throw Error('Réponse IA vide ou format non reconnu.');
+  addMsg('bot',answer);
+ }catch(err){
+  addMsg('bot',controller.signal.aborted?'Le serveur IA met trop de temps à répondre. Réessaie dans un instant.':'Impossible de contacter l’IA. Réessaie dans un instant.');
+ }finally{clearTimeout(timer);send.disabled=false;input.focus()}
+}
+ $('ai-form').onsubmit=submitAi;
  const KEY='toolify-suggestions-v1';let suggestions=[];let popular=true;
  const seed=[['Mode hors ligne installable','Installer TOOLIFY comme une application PWA.'],['Générateur de CV intelligent','Créer et exporter un CV professionnel.'],['Outils collaboratifs','Partager un espace et travailler à plusieurs.']];
  try{suggestions=JSON.parse(localStorage.getItem(KEY)||'null')||seed.map((x,i)=>({id:'seed'+i,title:x[0],desc:x[1],votes:0,created:Date.now()-i}))}catch{suggestions=[]}
