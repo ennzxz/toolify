@@ -22,3 +22,14 @@ For repeatability, browser_check.py replays these fixtures at a localhost test o
 
 ## Preview failure
 Existing monitoring PR #1 was not deployed: Cloudflare's configured `wrangler preview` reported a missing `previews` configuration block. There is no project configuration or package manifest at that PR's observed source. Do not add a dummy config to the old HTML branch or point it at production resources just to get a green preview. Recover the actual application sources, pin the existing CLI version, then follow the official [Preview documentation](https://developers.cloudflare.com/workers/previews/configuration/) and test isolated bindings. No deploy/merge without the project owner's explicit approval.
+
+### PDF merge replay (offline only)
+
+Install compatible Playwright (including a Chromium browser) and pypdf in a test environment. Serve the preserved Rubis public build over a local loopback-only HTTP server (e.g. `python -m http.server 8123 --bind 127.0.0.1 --directory /path/to/snapshot`). Ensure the snapshot includes its own assets; do not serve an unrelated checkout or point at production. Run:
+
+```sh
+python -m unittest -v test_pdf_export_check
+python pdf_export_check.py http://127.0.0.1:8123
+```
+
+The fixture checks the four expected page dimensions and order using a separate PDF parser. It sets two synthetic files through the actual tool input, waits for all four page labels and captures the real download. Only loopback GET/HEAD are allowed by the browser request handler; WebSockets and service workers are blocked. For a strict offline environment, also block network egress outside loopback at the OS level. The check is not a live-service test; no credentials or real files are required. Five parser/guard unit tests passed 2026-12-29; the local browser replay was blocked because the installed Chromium launcher has no browser executable. No PDF merge pass is claimed yet.
