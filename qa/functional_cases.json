@@ -13,7 +13,7 @@
       "expected": 20,
       "observed": 20,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "24-2",
@@ -25,7 +25,7 @@
       "expected": 6.666666666666667,
       "observed": 6.66666667,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "24-4",
@@ -37,7 +37,7 @@
       "expected": 18.171205928321395,
       "observed": 18.1712059,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "24-5",
@@ -49,7 +49,7 @@
       "expected": 16.363636363636363,
       "observed": 16.3636364,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "24-7",
@@ -61,7 +61,7 @@
       "expected": 30,
       "observed": 30,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "24-8",
@@ -73,7 +73,7 @@
       "expected": 10,
       "observed": 10,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "24-9",
@@ -85,7 +85,7 @@
       "expected": 20,
       "observed": 20,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "24-11",
@@ -97,7 +97,7 @@
       "expected": 6000,
       "observed": 6000,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "24-14",
@@ -109,7 +109,7 @@
       "expected": 8.16496580927726,
       "observed": 8.16496581,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "24-15",
@@ -121,7 +121,7 @@
       "expected": 10,
       "observed": 10,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "24-16",
@@ -133,7 +133,7 @@
       "expected": 60,
       "observed": 60,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "24-18",
@@ -145,7 +145,7 @@
       "expected": 66.66666666666667,
       "observed": 66.6666667,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "24-19",
@@ -157,7 +157,7 @@
       "expected": 100,
       "observed": 100,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "28-1",
@@ -169,7 +169,7 @@
       "expected": 12,
       "observed": 12,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "28-2",
@@ -181,7 +181,7 @@
       "expected": 6,
       "observed": 6,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "28-3",
@@ -193,7 +193,7 @@
       "expected": 7,
       "observed": 7,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "28-4",
@@ -205,7 +205,7 @@
       "expected": 120,
       "observed": 120,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "28-5",
@@ -217,7 +217,7 @@
       "expected": 15,
       "observed": 15,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "28-6",
@@ -229,7 +229,7 @@
       "expected": 24,
       "observed": 24,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "28-7",
@@ -241,7 +241,7 @@
       "expected": 3.1780538303479458,
       "observed": 3.17805383,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "28-8",
@@ -253,7 +253,7 @@
       "expected": -1,
       "observed": -1,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "28-10",
@@ -265,7 +265,7 @@
       "expected": 3.5449077018110318,
       "observed": 3.5449077,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "28-12",
@@ -277,7 +277,7 @@
       "expected": 14,
       "observed": 14,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "28-13",
@@ -290,7 +290,7 @@
       "expected": 2,
       "observed": 2,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "28-14",
@@ -303,7 +303,7 @@
       "expected": 3,
       "observed": 3,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "29-1",
@@ -316,7 +316,7 @@
       "expected": 10,
       "observed": 10,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "29-2",
@@ -329,7 +329,7 @@
       "expected": 15,
       "observed": 15,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "29-3",
@@ -342,7 +342,7 @@
       "expected": 20,
       "observed": 20,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "29-4",
@@ -355,7 +355,7 @@
       "expected": 25,
       "observed": 25,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "29-6",
@@ -368,7 +368,7 @@
       "expected": 2,
       "observed": 2,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "29-7",
@@ -381,7 +381,7 @@
       "expected": 7,
       "observed": 7,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "29-8",
@@ -394,7 +394,7 @@
       "expected": 5,
       "observed": 5,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "29-9",
@@ -407,7 +407,7 @@
       "expected": 12,
       "observed": 12,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "29-10",
@@ -420,7 +420,7 @@
       "expected": 3,
       "observed": 3,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "30-1",
@@ -432,7 +432,7 @@
       "expected": 0,
       "observed": 0,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "30-2",
@@ -444,7 +444,7 @@
       "expected": 1,
       "observed": 1,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "30-3",
@@ -456,7 +456,7 @@
       "expected": 0,
       "observed": 0,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "30-7",
@@ -468,7 +468,7 @@
       "expected": 0.5235987755982989,
       "observed": 0.523598776,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "30-8",
@@ -480,7 +480,7 @@
       "expected": 1.0471975511965979,
       "observed": 1.04719755,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
     },
     {
       "id": "30-9",
@@ -492,7 +492,91 @@
       "expected": 0.7853981633974483,
       "observed": 0.785398163,
       "status": "pass",
-      "tolerance": 1e-05
+      "tolerance": 0.00001
+    },
+    {
+      "id": "25-1",
+      "title": "Corrélation de Pearson",
+      "fields": {
+        "Valeurs Y": "3 ; 5 ; 7",
+        "Valeurs X": "1 ; 2 ; 3"
+      },
+      "button": "Calculer →",
+      "expected": 1,
+      "observed": 1,
+      "status": "pass",
+      "tolerance": 0.000001,
+      "tested_on": "2026-12-29"
+    },
+    {
+      "id": "25-2",
+      "title": "Covariance population",
+      "fields": {
+        "Valeurs Y": "3 ; 5 ; 7",
+        "Valeurs X": "1 ; 2 ; 3"
+      },
+      "button": "Calculer →",
+      "expected": 1.3333333333333333,
+      "observed": 1.33333333,
+      "status": "pass",
+      "tolerance": 0.000001,
+      "tested_on": "2026-12-29"
+    },
+    {
+      "id": "25-3",
+      "title": "Covariance échantillon",
+      "fields": {
+        "Valeurs Y": "3 ; 5 ; 7",
+        "Valeurs X": "1 ; 2 ; 3"
+      },
+      "button": "Calculer →",
+      "expected": 2,
+      "observed": 2,
+      "status": "pass",
+      "tolerance": 0.000001,
+      "tested_on": "2026-12-29"
+    },
+    {
+      "id": "25-4",
+      "title": "Ordonnée à l’origine",
+      "fields": {
+        "Valeurs Y": "3 ; 5 ; 7",
+        "Valeurs X": "1 ; 2 ; 3"
+      },
+      "button": "Calculer →",
+      "expected": 1,
+      "observed": 1,
+      "status": "pass",
+      "tolerance": 0.000001,
+      "tested_on": "2026-12-29"
+    },
+    {
+      "id": "25-5",
+      "title": "Pente de régression",
+      "fields": {
+        "Valeurs Y": "3 ; 5 ; 7",
+        "Valeurs X": "1 ; 2 ; 3"
+      },
+      "button": "Calculer →",
+      "expected": 2,
+      "observed": 2,
+      "status": "pass",
+      "tolerance": 0.000001,
+      "tested_on": "2026-12-29"
+    },
+    {
+      "id": "25-6",
+      "title": "Coefficient de détermination",
+      "fields": {
+        "Valeurs Y": "3 ; 5 ; 7",
+        "Valeurs X": "1 ; 2 ; 3"
+      },
+      "button": "Calculer →",
+      "expected": 1,
+      "observed": 1,
+      "status": "pass",
+      "tolerance": 0.000001,
+      "tested_on": "2026-12-29"
     }
   ],
   "error_cases": [
@@ -506,5 +590,6 @@
       "observed": "Calcul impossible. Vérifie les valeurs, le format et les unités.",
       "status": "pass"
     }
-  ]
+  ],
+  "last_updated": "2026-12-29"
 }
