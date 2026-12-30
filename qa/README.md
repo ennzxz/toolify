@@ -17,6 +17,10 @@ The validator does not execute tools. Independently run functional assertions fo
 
 For repeatability, browser_check.py replays these fixtures at a localhost test origin and blocks non-local requests. Its Python syntax and rejection of a public URL were verified; a full local run was blocked by the absent Chromium binary in the execution environment. The recorded browser results were produced independently in the cloud browser at the public site, not by this script.
 
+## French decimal regression replay
+
+Run `python3 -m unittest -v test_browser_check` without Chromium to verify that all numeric scenarios are registered, including the five additional average-tool cases. Each replay report uses a tool ID and a scenario name. The historic observed/status fields are documentation, not replay expectations; the five expected results are 2, 2, 1500.5, 1500.5, 1500.5. As of 2026-12-30, the fixture records 46 distinct tested tools and 5 additional scenarios for #24-1, two of which failed on the public build. Run `python3 browser_check.py http://127.0.0.1:8123` on the archived local build first (two grouped cases must reproduce the known wrong result), then on the corrected local build (all five must pass). Also verify the displayed parsed count is two, where available; the generic replay does not assert that count. Confirm the result locator/completion against the recovered UI. The fixture loader test is not a browser run. No live change.
+
 ## Candidate security header function
 `security_headers.mjs` is a unit-tested candidate for HTML responses only. It preserves existing explicit policies and streaming bodies. Integrate and verify it against the real Worker and user-visible tools in an isolated environment before considering release. Do not enforce an untested CSP or embedding/media permissions change.
 
