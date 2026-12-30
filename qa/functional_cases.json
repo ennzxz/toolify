@@ -594,6 +594,7 @@
   "last_updated": "2026-12-30",
   "additional_scenarios": [
     {
+      "scenario": "decimal-point",
       "id": "24-1",
       "title": "Moyenne arithmétique",
       "fields": {
@@ -606,6 +607,7 @@
       "note": "Verified on public Rubis UI"
     },
     {
+      "scenario": "decimal-comma",
       "id": "24-1",
       "title": "Moyenne arithmétique",
       "fields": {
@@ -618,6 +620,7 @@
       "note": "Verified on public Rubis UI"
     },
     {
+      "scenario": "grouped-u202f",
       "id": "24-1",
       "title": "Moyenne arithmétique",
       "fields": {
@@ -630,6 +633,7 @@
       "note": "Declared four values instead of two; silent incorrect mean. Known workaround: omit grouping spaces."
     },
     {
+      "scenario": "grouped-u00a0",
       "id": "24-1",
       "title": "Moyenne arithmétique",
       "fields": {
@@ -642,6 +646,7 @@
       "note": "Declared four values instead of two; silent incorrect mean. Known workaround: omit grouping spaces."
     },
     {
+      "scenario": "ungrouped-control",
       "id": "24-1",
       "title": "Moyenne arithmétique",
       "fields": {
