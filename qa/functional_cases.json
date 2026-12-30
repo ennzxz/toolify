@@ -591,5 +591,67 @@
       "status": "pass"
     }
   ],
-  "last_updated": "2026-12-29"
+  "last_updated": "2026-12-30",
+  "additional_scenarios": [
+    {
+      "id": "24-1",
+      "title": "Moyenne arithmétique",
+      "fields": {
+        "Série": "1.5 ; 2.5"
+      },
+      "expected": 2,
+      "observed": 2,
+      "status": "pass",
+      "tested_on": "2026-12-30",
+      "note": "Verified on public Rubis UI"
+    },
+    {
+      "id": "24-1",
+      "title": "Moyenne arithmétique",
+      "fields": {
+        "Série": "1,5 ; 2,5"
+      },
+      "expected": 2,
+      "observed": 2,
+      "status": "pass",
+      "tested_on": "2026-12-30",
+      "note": "Verified on public Rubis UI"
+    },
+    {
+      "id": "24-1",
+      "title": "Moyenne arithmétique",
+      "fields": {
+        "Série": "1 000,5 ; 2 000,5"
+      },
+      "expected": 1500.5,
+      "observed": 1,
+      "status": "fail",
+      "tested_on": "2026-12-30",
+      "note": "Declared four values instead of two; silent incorrect mean. Known workaround: omit grouping spaces."
+    },
+    {
+      "id": "24-1",
+      "title": "Moyenne arithmétique",
+      "fields": {
+        "Série": "1 000,5 ; 2 000,5"
+      },
+      "expected": 1500.5,
+      "observed": 1,
+      "status": "fail",
+      "tested_on": "2026-12-30",
+      "note": "Declared four values instead of two; silent incorrect mean. Known workaround: omit grouping spaces."
+    },
+    {
+      "id": "24-1",
+      "title": "Moyenne arithmétique",
+      "fields": {
+        "Série": "1000,5 ; 2000,5"
+      },
+      "expected": 1500.5,
+      "observed": 1500.5,
+      "status": "pass",
+      "tested_on": "2026-12-30",
+      "note": "Verified on public Rubis UI"
+    }
+  ]
 }
