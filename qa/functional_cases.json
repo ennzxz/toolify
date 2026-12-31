@@ -591,7 +591,7 @@
       "status": "pass"
     }
   ],
-  "last_updated": "2026-12-30",
+  "last_updated": "2026-12-31",
   "additional_scenarios": [
     {
       "scenario": "decimal-point",
@@ -657,6 +657,162 @@
       "status": "pass",
       "tested_on": "2026-12-30",
       "note": "Verified on public Rubis UI"
+    },
+    {
+      "scenario": "paired-decimal-ungrouped",
+      "id": "25-5",
+      "title": "Pente de régression",
+      "fields": {
+        "Valeurs X": "1000,5 ; 2000,5 ; 3000,5",
+        "Valeurs Y": "3010,5 ; 6010,5 ; 9010,5"
+      },
+      "expected": 3,
+      "observed": 3,
+      "status": "pass",
+      "tested_on": "2026-12-31",
+      "note": "Three values in each series, tested public UI"
+    },
+    {
+      "scenario": "paired-decimal-grouped-u202f",
+      "id": "25-5",
+      "title": "Pente de régression",
+      "fields": {
+        "Valeurs X": "1 000,5 ; 2 000,5 ; 3 000,5",
+        "Valeurs Y": "3 010,5 ; 6 010,5 ; 9 010,5"
+      },
+      "expected": 3,
+      "observed": -0.76744186,
+      "status": "fail",
+      "tested_on": "2026-12-31",
+      "note": "Six values in each series rather than three; tested public UI."
+    }
+  ],
+  "date_time_cases": [
+    {
+      "id": "13-8",
+      "title": "Calculateur de dates",
+      "cases": [
+        {
+          "fields": {
+            "Départ": "2027-03-28",
+            "Jours à ajouter ou soustraire": 7,
+            "Comparer aussi le départ à cette date": "2027-03-29"
+          },
+          "expected": {
+            "date": "2027-04-04",
+            "calendarDays": 1
+          },
+          "observed": {
+            "date": "2027-04-04",
+            "calendarDays": 1
+          },
+          "status": "pass"
+        },
+        {
+          "fields": {
+            "Départ": "2028-02-28",
+            "Jours à ajouter ou soustraire": 7,
+            "Comparer aussi le départ à cette date": "2028-03-01"
+          },
+          "expected": {
+            "date": "2028-03-06",
+            "calendarDays": 2
+          },
+          "observed": {
+            "date": "2028-03-06",
+            "calendarDays": 2
+          },
+          "status": "pass"
+        }
+      ],
+      "tested_on": "2026-12-31",
+      "note": "Manually verified live UI, not part of numeric replay."
+    },
+    {
+      "id": "13-7",
+      "title": "Convertisseur de fuseaux horaires",
+      "cases": [
+        {
+          "fields": {
+            "Date et heure": "2027-03-28T00:30",
+            "De": "UTC",
+            "Vers": "Europe/Paris"
+          },
+          "expected": {
+            "time": "01:30",
+            "offset": "UTC+1"
+          },
+          "observed": {
+            "time": "01:30",
+            "offset": "UTC+1"
+          },
+          "status": "pass"
+        },
+        {
+          "fields": {
+            "Date et heure": "2027-03-28T01:30",
+            "De": "UTC",
+            "Vers": "Europe/Paris"
+          },
+          "expected": {
+            "time": "03:30",
+            "offset": "UTC+2"
+          },
+          "observed": {
+            "time": "03:30",
+            "offset": "UTC+2"
+          },
+          "status": "pass"
+        },
+        {
+          "fields": {
+            "Date et heure": "2027-10-31T00:30",
+            "De": "UTC",
+            "Vers": "Europe/Paris"
+          },
+          "expected": {
+            "time": "02:30",
+            "offset": "UTC+2"
+          },
+          "observed": {
+            "time": "02:30",
+            "offset": "UTC+2"
+          },
+          "status": "pass"
+        },
+        {
+          "fields": {
+            "Date et heure": "2027-10-31T01:30",
+            "De": "UTC",
+            "Vers": "Europe/Paris"
+          },
+          "expected": {
+            "time": "02:30",
+            "offset": "UTC+1"
+          },
+          "observed": {
+            "time": "02:30",
+            "offset": "UTC+1"
+          },
+          "status": "pass"
+        }
+      ],
+      "tested_on": "2026-12-31",
+      "note": "Manually verified live UI around spring and autumn DST changes, not part of numeric replay."
+    }
+  ],
+  "exploratory_scenarios": [
+    {
+      "id": "24-1",
+      "title": "Moyenne arithmétique",
+      "fields": {
+        "Série": "1 000,5 ; 2 000,5"
+      },
+      "observed": 1,
+      "observedCount": 4,
+      "ifGroupedExpected": 1500.5,
+      "note": "Ordinary ASCII spaces also documented as separators; ambiguous interpretation, exploratory until product specification. No automatic global whitespace stripping.",
+      "tested_on": "2026-12-31"
     }
   ]
 }
